@@ -1,0 +1,107 @@
+---
+import Left from '@lucide/astro/icons/chevron-left';
+import Right from '@lucide/astro/icons/chevron-right';
+import X from '@lucide/astro/icons/x';
+import Menu from '@lucide/astro/icons/menu';
+import Search from '@lucide/astro/icons/search';
+import Megaphone from '@lucide/astro/icons/megaphone';
+import Users from '@lucide/astro/icons/users';
+import Bot from '@lucide/astro/icons/bot';
+import Pin from '@lucide/astro/icons/pin';
+import Eyebrow from './Eyebrow.astro';
+import SocialIcon from './SocialIcon.astro';
+import { brand, works } from '../site';
+// Emoji in glass tiles on the blue card: [file, left %, top %, size px, rotation, front?, float delay]
+const emoji: [string, number, number, number, number, boolean, number][] = [
+  ['fire_1f525', 33, 56, 280, -12, false, 0],
+  ['smiling-face-with-heart-eyes_1f60d', 52, 6, 46, 14, false, 1.2],
+  ['hundred-points_1f4af', 90, 2, 88, 18, false, 2.1],
+  ['star-struck_1f929', 1, 5, 72, -10, true, .6],
+  ['astonished-face_1f632', 49, 66, 112, 10, true, 1.6],
+  ['rocket_1f680', 91, 58, 150, -16, true, 2.6],
+];
+const tile = ([f, x, y, size, rot, front, d]: (typeof emoji)[number]) => ({ f, cls: front ? 'emo emo-front' : 'emo emo-back', style: `left:${x}%;top:${y}%;--s:${size}px;--r:${rot}deg;animation-delay:-${d}s` });
+---
+<section class="section works" id="works" aria-labelledby="works-title">
+  <div class="container head reveal">
+    <div>
+      <Eyebrow text={works.eyebrow} />
+      <h2 id="works-title">{works.title.split('Telegram')[0]}<span class="tg-grad">Telegram</span>{works.title.split('Telegram')[1]}</h2>
+    </div>
+    <p>{works.text}</p>
+  </div>
+  <div class="container">
+    <ul class="gallery" data-gallery>
+      {works.items.map((w, i) => (
+        <li class="work reveal" style={`transition-delay:${(i % 6) * 0.05}s`}>
+          <button type="button" class="ava" data-tilt data-src={`/works/${w.file}-lg.webp`} data-name={w.name} aria-label={`Открыть работу ${w.name}`}>
+            <img src={`/works/${w.file}.webp`} width="400" height="400" alt={`Аватарка для Telegram-канала ${w.name}`} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+          </button>
+          <span class="work-name">{w.name}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="preview reveal">
+      <div class="preview-bg" aria-hidden="true">
+        <canvas class="aurora" data-aurora="preview" data-tone="blue"></canvas>
+        {emoji.filter((e) => !e[5]).map((e) => { const t = tile(e); return <span class={t.cls} style={t.style}><img src={`/emoji/${t.f}.png`} width="160" height="160" alt="" loading="lazy" decoding="async" /></span>; })}
+        <div class="grain"></div>
+      </div>
+      <div class="emo-layer" aria-hidden="true">
+        {emoji.filter((e) => e[5]).map((e) => { const t = tile(e); return <span class={t.cls} style={t.style}><img src={`/emoji/${t.f}.png`} width="160" height="160" alt="" loading="lazy" decoding="async" /></span>; })}
+        <span class="emo emo-front emo-mob" style="--r:-14deg;animation-delay:-3.2s"><img src="/emoji/smiling-face-with-heart-eyes_1f60d.png" width="160" height="160" alt="" loading="lazy" decoding="async" /></span>
+      </div>
+      <div class="preview-text">
+        <h3>Ваш канал <strong>заметят</strong> первым в ленте</h3>
+        <p>Яркий образ и чёткая надпись выделят канал среди десятков чатов подписчика.</p>
+        <a class="btn btn-light" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />Хочу такую же<i class="glow"></i></a>
+      </div>
+      <div class="phone">
+        <div class="phone-in">
+          <div class="status">
+            <span>9:41</span>
+            <i class="island"></i>
+            <span class="status-icons">
+              <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.2 10.2 0 0 0 8 .4 10.2 10.2 0 0 0 .8 3.3L2 4.6a8.4 8.4 0 0 1 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.3 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c.5 0 1 .2 1.3.5L8 11.8 6.7 10c.3-.3.8-.5 1.3-.5Z"/></svg>
+              <svg viewBox="0 0 27 12" width="27" height="12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".4"/></svg>
+            </span>
+          </div>
+          <div class="tg-top">
+            <Menu size={22} />
+            <span class="tg-search"><Search size={16} />Поиск</span>
+          </div>
+          <div class="chat-window">
+            <ul data-feed>
+              {works.chats.map((c) => (
+                <li class={`chat${c.muted ? ' muted' : ''}`}>
+                  <img src={`/works/${c.file}-sm.webp`} width="54" height="54" alt="" loading="lazy" decoding="async" />
+                  <b>{c.kind === 'c' ? <Megaphone size={15} /> : c.kind === 'g' ? <Users size={15} /> : <Bot size={15} />}<span>{c.name}</span></b>
+                  <time>{c.time}</time>
+                  <p>{c.from && <span class="from">{c.from}: </span>}{c.msg}</p>
+                  {c.unread ? <i>{c.unread}</i> : c.pin ? <Pin size={16} class="pin" /> : <i></i>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="lightbox" aria-label="Просмотр работы" data-lightbox>
+    <div class="lightbox-card" tabindex="-1" autofocus>
+      <img width="1200" height="1200" alt="" />
+      <div class="lightbox-bar">
+        <div class="lightbox-title"><b></b><span>Аватарка для Telegram</span></div>
+        <div class="lightbox-nav">
+          <button class="round" type="button" aria-label="Предыдущая работа" data-step="-1"><Left size={20} /></button>
+          <button class="round" type="button" aria-label="Следующая работа" data-step="1"><Right size={20} /></button>
+          <button class="round" type="button" aria-label="Закрыть" data-close><X size={20} /></button>
+        </div>
+      </div>
+      <a class="btn btn-light lightbox-cta" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />Заказать похожую аватарку<i class="glow"></i></a>
+    </div>
+  </dialog>
+</section>

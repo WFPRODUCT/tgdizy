@@ -1,0 +1,159 @@
+// Content and settings of this site. Other service sites reuse the same
+// components and change only this file.
+
+// First-order offer shown once to new visitors (src/components/Gift.astro)
+export const gift = { percent: 10, code: 'TGDIZY10' };
+
+export const brand = {
+  name: 'tgdizy',
+  telegram: 'https://t.me/wf_product',
+  telegramHandle: '@wf_product',
+  vk: 'https://vk.ru/design_vladwf',
+};
+
+export const site = {
+  // Real domain: set SITE_URL or change here (also public/CNAME).
+  url: process.env.SITE_URL || 'https://tgdizy.ru',
+  // Change when the page content changes: goes to sitemap.xml lastmod.
+  updated: '2026-12-12',
+  lang: 'ru',
+  title: 'Аватарка для ТГ канала на заказ — tgdizy',
+  description:
+    'Сделаем аватарку для Telegram-канала, чата или бота, которая выделит вас в ленте. Смотрите примеры работ и пишите в Telegram, чтобы заказать.',
+  h1: 'Дизайн аватарки для Telegram-канала',
+  // Hero heading parts: text before the capsule, after it, and the gradient tail.
+  h1Parts: ['Дизайн', 'аватарки для', 'Telegram-канала'],
+  intro:
+    'Сделаем аватарку, которая выделит канал в ленте и с первого взгляда скажет подписчику, о чём вы.',
+};
+
+export const nav = [
+  ['Работы', '#works'],
+  ['Что входит', '#features'],
+  ['Обо мне', '#about'],
+  ['Этапы', '#steps'],
+  ['Вопросы', '#faq'],
+] as const;
+
+export const features = {
+  eyebrow: 'Что входит',
+  title: 'Аватарка, на которую хочется нажать',
+  text: 'Продумываем каждую деталь, чтобы канал узнавали с первого взгляда даже в крошечном кружке.',
+  items: [
+    { icon: 'eye', color: '#ff2d55', title: 'Видна даже мелкой', text: 'Канал узнают даже в списке чатов.' },
+    { icon: 'circle', color: '#3b82f6', title: 'Идеальна в круге', text: 'Всё главное в центре, ничего не срежется.' },
+    { icon: 'palette', color: '#a3e635', title: 'Под тему канала', text: 'Цвета и образ под вашу аудиторию.' },
+    { icon: 'pen', color: '#a855f7', title: 'С логотипом и без', text: 'Встроим ваш знак или создадим новый.' },
+    { icon: 'chats', color: '#22d3ee', title: 'Канал, чат и бот', text: 'Весь проект в одном узнаваемом стиле.' },
+    { icon: 'file', color: '#fb7a1c', title: 'Готовый файл', text: 'Сразу ставите в Telegram, без доработок.' },
+  ],
+};
+
+// Portfolio: images live in public/works (generated from the originals).
+export const works = {
+  eyebrow: 'Портфолио',
+  title: 'Примеры аватарок для Telegram',
+  text: 'Нажмите на любую работу и представьте на её месте свой канал. Сделаем так же ярко под вашу тему.',
+  items: [
+    { file: 'euro-trails', name: 'Euro Trails' },
+    { file: 'phantom-private', name: 'Phantom Private' },
+    { file: 'glistio', name: 'Glistio' },
+    { file: 'gift-boom', name: 'Gift Boom' },
+    { file: 'polo-gifts', name: 'Polo Gifts' },
+    { file: 'chat-fobii', name: 'Chat Фобии' },
+    { file: 'boost-gram', name: 'Boost Gram' },
+    { file: 'murrley', name: 'Murrley Studio' },
+    { file: 'dreamsy', name: 'Dreamsy' },
+    { file: 'skvidy', name: 'Skvidy Reviews' },
+    { file: 'vezu-kitay', name: 'Везу Китай' },
+    { file: 'illyajips', name: 'Illyajips' },
+    { file: 'bart', name: 'Bart' },
+    { file: 'anonimka', name: 'Анонимка' },
+    { file: 'villain', name: 'Villain SFX' },
+    { file: 'kidy', name: 'Kidy Strategy' },
+    { file: 'signal', name: 'Сигнал о работе' },
+    { file: 'accounts', name: 'Accounts Manager' },
+    { file: 'drive-private', name: 'Drive Private' },
+    { file: 'dyadka', name: 'Дядька Промокодыч' },
+    { file: 'uchim-torgovat', name: 'Учим торговать' },
+    { file: 'udalenka', name: 'Удалёнка' },
+    { file: 'misha5', name: 'Миша5' },
+    { file: 'perfecer', name: 'Perfecer' },
+    { file: 'viphoon', name: 'ViPhooN' },
+    { file: 'bolshoy-trading', name: 'Большой трейдинг' },
+    { file: 'ibbzzz', name: 'Ibbzzz Money' },
+    { file: 'phantom-nav', name: 'Phantom Навигация' },
+    { file: 'rune', name: 'Rune' },
+    { file: 'prognozir', name: 'Прогнозир' },
+    { file: 'rabbit', name: 'Rabbit' },
+    { file: 'leonepo', name: 'Leonepo' },
+    { file: 'vakansii', name: 'Хватай вакансию' },
+    { file: 'ssratte', name: 'SSRatte' },
+    { file: 'rampage', name: 'Rampage Casino' },
+  ],
+  // Chat-list mock: the first rows are shown, the rest arrive one by one at the top.
+  chats: [
+    { file: 'euro-trails', name: 'Euro Trails', kind: 'c', from: '', msg: 'Маршрут по Италии за 7 дней: Рим, Флоренция, Венеция', time: '12:40', unread: '3', muted: false, pin: true },
+    { file: 'chat-fobii', name: 'Chat Фобии', kind: 'g', from: 'Анна', msg: 'Голосование: тема недели', time: '12:31', unread: '1786', muted: true, pin: false },
+    { file: 'gift-boom', name: 'Gift Boom', kind: 'b', from: '', msg: 'Розыгрыш подарков уже в боте', time: '11:02', unread: '', muted: false, pin: false },
+    { file: 'vakansii', name: 'Хватай вакансию', kind: 'c', from: '', msg: '15 новых вакансий на удалёнке', time: '10:47', unread: '12', muted: false, pin: false },
+    { file: 'phantom-private', name: 'Phantom Private', kind: 'c', from: '', msg: 'Доступ открыт до пятницы', time: 'Вт', unread: '77', muted: true, pin: false },
+    { file: 'glistio', name: 'Glistio', kind: 'b', from: '', msg: 'Новый уровень уже в игре', time: 'Пн', unread: '', muted: false, pin: false },
+    { file: 'polo-gifts', name: 'Polo Gifts', kind: 'c', from: '', msg: 'Подборка подарков к праздникам', time: '', unread: '2', muted: false, pin: false },
+    { file: 'murrley', name: 'Murrley Studio', kind: 'c', from: '', msg: 'Новый кейс уже на канале', time: '', unread: '5', muted: false, pin: false },
+    { file: 'dreamsy', name: 'Dreamsy', kind: 'c', from: '', msg: 'Сегодня эфир в 20:00, не пропустите', time: '', unread: '1', muted: false, pin: false },
+    { file: 'bolshoy-trading', name: 'Большой трейдинг', kind: 'g', from: 'Макс', msg: 'Разбор недели: три сделки', time: '', unread: '34', muted: true, pin: false },
+    { file: 'udalenka', name: 'Удалёнка', kind: 'c', from: '', msg: 'Свежие заказы для фрилансеров', time: '', unread: '8', muted: false, pin: false },
+    { file: 'rune', name: 'Rune', kind: 'g', from: 'Илья', msg: 'Курс обновился, смотрите график', time: '', unread: '3', muted: false, pin: false },
+    { file: 'skvidy', name: 'Skvidy Reviews', kind: 'c', from: '', msg: 'Обзор новинки уже вышел', time: '', unread: '3', muted: false, pin: false },
+    { file: 'uchim-torgovat', name: 'Учим торговать', kind: 'c', from: '', msg: 'Урок 4: управление риском', time: '', unread: '1', muted: false, pin: false },
+  ],
+};
+
+// "About me" section (user's name as given 2026-12-12).
+export const about = {
+  eyebrow: 'Обо мне',
+  name: 'Vlad Filipov',
+  tagline: 'Привет, я Влад, дизайнер с 7-летним опытом.',
+  story: [
+    'Никаких шаблонов и генераторов: каждую аватарку рисую с нуля под ваш канал и ваших подписчиков.',
+    'Главное читается даже в крошечном кружке в списке чатов, поэтому на аватарку нажимают.',
+    '1–3 дня и правки, пока не скажете «вау».',
+  ],
+};
+
+export const steps = {
+  eyebrow: 'Этапы',
+  title: 'Аватарка за 4 простых шага',
+  items: [
+    { title: 'Пишете в Telegram', text: 'Напишите тему и название канала, пришлите пару примеров, которые нравятся.' },
+    { title: 'Идея', text: 'Предложим образ и согласуем идею до начала работы, чтобы результат точно понравился.' },
+    { title: 'Дизайн', text: 'Рисуем и проверяем, как аватарка смотрится в кружке и в списке чатов.' },
+    { title: 'Готовый файл', text: 'Присылаем готовый файл: остаётся поставить его на канал.' },
+  ],
+};
+
+export const faq = {
+  eyebrow: 'Вопросы',
+  title: 'Частые вопросы',
+  items: [
+    { q: 'Сколько стоит аватарка для ТГ канала?', a: 'От 1500 ₽. Итоговая цена зависит от сложности: только надпись или знак, обработка фото, персонаж или анимация. Напишите тему канала в Telegram, и мы назовём точную стоимость до начала работы, без доплат потом.' },
+    { q: 'Сколько времени занимает работа?', a: 'Обычно 1–3 дня с момента, когда согласовали идею. Простые аватарки с надписью или знаком бывают готовы быстрее, сложные иллюстрации и анимация ближе к трём дням.' },
+    { q: 'Не знаю, какая аватарка нужна. Поможете с идеей?', a: 'Да, это наша работа. Посмотрим на тему канала и аудиторию, предложим образ и цвета, а дизайн начнём только после того, как идея вам понравится.' },
+    { q: 'Чем аватарка на заказ лучше картинки из интернета или бота?', a: 'Картинку из Pinterest или от бота могут поставить сотни других каналов. Аватарку на заказ рисуют под вашу тему: она уникальна, читается даже в крошечном кружке и сразу говорит, о чём канал.' },
+    { q: 'Какой размер аватарки нужен для Telegram?', a: 'Telegram принимает квадратное изображение и обрезает его до круга. Мы отдаём файл 1200×1200 px и держим всё важное в центре, чтобы при обрезке ничего не потерялось, а аватарка оставалась чёткой и на телефоне, и на компьютере.' },
+    { q: 'Можно сделать аватарку для бота, чата или группы?', a: 'Да. Делаем аватарки для каналов, чатов, групп и ботов. Если у вас целый проект, оформим их в одном узнаваемом стиле.' },
+    { q: 'Делаете анимированные аватарки?', a: 'Да. Оживим аватарку: движение, свечение или смена кадров привлекают взгляд в списке чатов ещё сильнее. Отдадим файл в формате, который Telegram ставит как видео-аватарку.' },
+    { q: 'Сделаете логотип для Telegram-канала?', a: 'Да. Если знака ещё нет, придумаем его вместе с аватаркой. Если логотип уже есть, аккуратно встроим его, чтобы он читался в маленьком круге.' },
+    { q: 'Что нужно прислать для заказа?', a: 'Название и тему канала, ссылку на него, если он уже есть, логотип при наличии и несколько примеров, которые вам нравятся. Если примеров нет, ничего страшного: подберём направление сами.' },
+    { q: 'Можно ли внести правки?', a: 'Да. Направление согласуем ещё на этапе идеи, а после отрисовки поправим детали, чтобы результат подошёл каналу.' },
+    { q: 'Как поставить аватарку на Telegram-канал?', a: 'Откройте канал, нажмите на его название, затем «Изменить» и «Выбрать фото». Загрузите наш файл и сохраните. Если что-то не получится, подскажем в переписке.' },
+  ],
+};
+
+export const footer = {
+  bigText: brand.name,
+  caption: '{ НАПИСАТЬ В TELEGRAM }',
+  ctaTitle: 'Готовы выделить свой канал?',
+  ctaText: 'Напишите тему канала в Telegram. Предложим идею аватарки и назовём цену.',
+};
