@@ -638,6 +638,9 @@ img, svg { display: block; }
 .proof-stars { flex: none; width: 78px; height: 14px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") 0 0 / 14px 14px space; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") 0 0 / 14px 14px space; background: linear-gradient(110deg, #ffc23d 40%, #ffe7a3 50%, #ffc23d 60%) 100% 0 / 300% 100%; animation: starShine 4.5s ease-in-out 1.2s infinite; }
 @keyframes starShine { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .proof-stars { animation: none; } }
+.proof-logos { flex: none; display: flex; }
+.proof-logos img { width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 2px #0b0b0b; }
+.proof-logos img + img { margin-left: -8px; }
 .notch-text { font: 300 13px/16px var(--mono); color: rgba(255, 255, 255, .65); transition: color .2s; }
 .notch-text b { margin-right: 4px; font: 600 18px/24px var(--sans); letter-spacing: -.3px; color: #fff; font-variant-numeric: tabular-nums; }
 .hero-proof:hover .notch-text { color: rgba(255, 255, 255, .9); }
@@ -934,18 +937,18 @@ img, svg { display: block; }
 .works-more-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, .55); outline-offset: 3px; }
 @media (max-width: 767px) { .works-more { margin-top: 32px; } }
 /* works.shape 'portrait': vertical 4:5 tiles for creatives and posters, 4 in a row on PC and 2 on phones; the lightbox shows the whole 9:16 picture */
-[data-works="portrait"] .ava { aspect-ratio: 4 / 5; border-radius: 18px; }
-[data-works="portrait"] .ava::after { border-radius: 30%; }
-[data-works="portrait"] .ava img { object-position: top; }
-[data-works="portrait"] .work { width: calc((100% - 3 * 24px) / 4); }
-[data-works="portrait"] .post-works img { aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover; object-position: top; }
-[data-works="portrait"] .post-cover img { border-radius: 18px; object-fit: cover; object-position: top; }
-[data-works="portrait"] .lightbox { width: min(92vw, 440px, calc((92dvh - 150px) * 9 / 16)); }
-[data-works="portrait"] .lightbox-media { aspect-ratio: 9 / 16; }
-[data-works="portrait"] .lightbox img { object-fit: contain; }
-@media (max-width: 1023px) { [data-works="portrait"] .work { width: calc((100% - 24px) / 2); } }
-@media (max-width: 767px) { [data-works="portrait"] .work { width: calc((100% - 14px) / 2); } [data-works="portrait"] .ava { border-radius: 14px; } [data-works="portrait"] .lightbox { width: min(84vw, 340px, calc((88dvh - 150px) * 9 / 16)); } }
-@media (max-width: 360px) { [data-works="portrait"] .work { width: calc((100% - 10px) / 2); } }
+:is([data-works="portrait"], [data-works="card"]) .ava { aspect-ratio: 4 / 5; border-radius: 18px; }
+:is([data-works="portrait"], [data-works="card"]) .ava::after { border-radius: 30%; }
+:is([data-works="portrait"], [data-works="card"]) .ava img { object-position: top; }
+:is([data-works="portrait"], [data-works="card"]) .work { width: calc((100% - 3 * 24px) / 4); }
+:is([data-works="portrait"], [data-works="card"]) .post-works img { aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover; object-position: top; }
+:is([data-works="portrait"], [data-works="card"]) .post-cover img { border-radius: 18px; object-fit: cover; object-position: top; }
+:is([data-works="portrait"], [data-works="card"]) .lightbox { width: min(92vw, 440px, calc((92dvh - 150px) * 9 / 16)); }
+:is([data-works="portrait"], [data-works="card"]) .lightbox-media { aspect-ratio: 9 / 16; }
+:is([data-works="portrait"], [data-works="card"]) .lightbox img { object-fit: contain; }
+@media (max-width: 1023px) { :is([data-works="portrait"], [data-works="card"]) .work { width: calc((100% - 24px) / 2); } }
+@media (max-width: 767px) { :is([data-works="portrait"], [data-works="card"]) .work { width: calc((100% - 14px) / 2); } :is([data-works="portrait"], [data-works="card"]) .ava { border-radius: 14px; } :is([data-works="portrait"], [data-works="card"]) .lightbox { width: min(84vw, 340px, calc((88dvh - 150px) * 9 / 16)); } }
+@media (max-width: 360px) { :is([data-works="portrait"], [data-works="card"]) .work { width: calc((100% - 10px) / 2); } }
 /* Short one-line labels never wrap (rule for all sites): buttons, codes, captions, names, menu links stay on one line.
    On narrow phones they switch to shorter wording (.t-long / .t-short) and tighter spacing instead of breaking. */
 .btn, .work-name, .post-works figcaption, .lightbox-title b, .lightbox-title span, .gift-code b, .gift-code-label, .sheet-links a, .notch-text, .err-btn { white-space: nowrap; }
@@ -959,21 +962,28 @@ img, svg { display: block; }
   .gift-code b { font-size: 16px; letter-spacing: .04em; }
   .prose .post-cta { padding: 20px 14px; }
   .prose .post-cta a { padding-inline: 10px; font-size: 14px; }
-  [data-works="portrait"] .lightbox { width: min(calc(100vw - 24px), 340px); }
+  :is([data-works="portrait"], [data-works="card"]) .lightbox { width: min(calc(100vw - 24px), 340px); }
   .lightbox-bar { gap: 8px; }
   .lightbox-nav { gap: 4px; }
   .lightbox-nav .round { width: 40px; height: 40px; }
   .lightbox-title b { font-size: 15px; }
-  [data-works="portrait"] .lightbox-media { aspect-ratio: auto; height: min(calc(88dvh - 190px), calc(92vw * 16 / 9)); }
+  :is([data-works="portrait"], [data-works="card"]) .lightbox-media { aspect-ratio: auto; height: min(calc(88dvh - 190px), calc(92vw * 16 / 9)); }
   .lightbox-title span { display: none; }
 }
 @media (max-width: 339px) {
   .gift-code-label, .lightbox-title span { display: none; }
   .lightbox-bar { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
   .lightbox-title { flex: 1 1 100%; align-items: center; }
-  [data-works="portrait"] .lightbox-media { height: min(calc(88dvh - 240px), calc(92vw * 16 / 9)); }
+  :is([data-works="portrait"], [data-works="card"]) .lightbox-media { height: min(calc(88dvh - 240px), calc(92vw * 16 / 9)); }
 }
 @media (max-width: 319px) {
   .t-long-xs { display: none; }
   .t-short-xs { display: inline; }
 }
+/* 'card' tiles: marketplace product cards are 3:4 (otherwise the same as 'portrait') */
+[data-works="card"] .ava, [data-works="card"] .post-works img { aspect-ratio: 3 / 4; }
+[data-works="card"] .lightbox { width: min(92vw, 480px, calc((92dvh - 150px) * 3 / 4)); }
+[data-works="card"] .lightbox-media { aspect-ratio: 3 / 4; }
+@media (max-width: 767px) { [data-works="card"] .lightbox { width: min(84vw, 380px, calc((88dvh - 150px) * 3 / 4)); } }
+@media (max-width: 379px) { [data-works="card"] .lightbox { width: min(calc(100vw - 24px), 340px); } [data-works="card"] .lightbox-media { aspect-ratio: auto; height: min(calc(88dvh - 190px), calc((100vw - 24px) * 4 / 3)); } }
+@media (max-width: 339px) { [data-works="card"] .lightbox-media { height: min(calc(88dvh - 240px), calc((100vw - 24px) * 4 / 3)); } }

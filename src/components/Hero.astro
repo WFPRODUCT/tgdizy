@@ -17,6 +17,8 @@ const end = word(tail, 'w grad');
 // copy.proof: count may be fractional (12.9 → «12,9»), suffix defaults to «+» (e.g. '%')
 const proofSuffix = 'suffix' in copy.proof ? (copy.proof as any).suffix as string : '+';
 const proofNum = String(copy.proof.count).replace('.', ',');
+// copy.proof.logos: names of files in public/logos/*.svg shown as overlapping circles instead of the stars
+const proofLogos: string[] = 'logos' in copy.proof ? (copy.proof as any).logos : [];
 ---
 <header class="hero-wrap">
   <Header />
@@ -59,7 +61,9 @@ const proofNum = String(copy.proof.count).replace('.', ',');
         <a class="btn btn-ghost" href="/#works" data-glow>Смотреть работы<i class="glow"></i></a>
       </div>
       <a class="hero-proof" href="#works" aria-label={copy.proof.aria}>
-        <span class="proof-stars" aria-hidden="true"></span>
+        {proofLogos.length ? (
+          <span class="proof-logos" aria-hidden="true">{proofLogos.map((l) => <img src={`/logos/${l}.svg`} width="28" height="28" alt="" decoding="async" />)}</span>
+        ) : <span class="proof-stars" aria-hidden="true"></span>}
         <span class="notch-text" aria-hidden="true"><b><span data-count={copy.proof.count}>{proofNum}</span>{proofSuffix}</b> {copy.proof.label}</span>
       </a>
     </div>
