@@ -16,7 +16,7 @@ const start = posts.findIndex((p) => p.slug === post.slug);
 const related = [others[start % others.length], others[(start + 1) % others.length]];
 const ld = [
   { '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.h1, description: post.description, url, mainEntityOfPage: url, inLanguage: 'ru',
-    datePublished: post.date, dateModified: post.updated, image: `${site.url}/og.png`,
+    datePublished: post.date, dateModified: post.updated, image: [...post.covers.map((c: string) => `${site.url}/works/${c}-lg.webp`), `${site.url}/og.png`],
     author: { '@type': 'Person', name: 'Влад Филипов', url: `${site.url}/#about` }, publisher: { '@id': `${site.url}/#organization` } },
   { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },

@@ -6,7 +6,9 @@ export const posts = Object.entries(files)
     const words = m.rawContent().replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     const toc = m.getHeadings().filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
     if (m.frontmatter.faq?.length) toc.push({ id: 'faq', text: 'Частые вопросы' });
-    return { slug: p.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter, Content: m.Content, toc, minutes: Math.max(3, Math.round(words / 180)) };
+    // works shown inside the article (their 1200px versions go to the image sitemap)
+    const images = [...new Set([...m.rawContent().matchAll(/\/works\/([\w-]+?)-md\.webp/g)].map((x) => x[1]))];
+    return { slug: p.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter, Content: m.Content, toc, images, minutes: Math.max(3, Math.round(words / 180)) };
   })
   .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 export type Post = (typeof posts)[number];

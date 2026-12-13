@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { brand, site, faq } from '../site';
+import { brand, site, faq, works } from '../site';
 interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonld?: boolean; ld?: object[]; ogType?: string; image?: string }
 const { title, description, path = '/', noindex = false, jsonld = false, ld: extra = [], ogType = 'website', image = '/og.png' } = Astro.props;
 const url = new URL(path, site.url).href;
@@ -12,7 +12,8 @@ const ld = noindex ? null : {
   '@context': 'https://schema.org',
   '@graph': [org, ...(jsonld ? [
     { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: brand.name, inLanguage: 'ru', publisher: { '@id': orgId } },
-    { '@type': 'Service', name: site.h1, serviceType: 'Дизайн аватарки для Telegram', provider: { '@id': orgId }, areaServed: 'RU', url: `${site.url}/` },
+    { '@type': 'Service', name: site.h1, serviceType: 'Дизайн аватарки для Telegram', provider: { '@id': orgId }, areaServed: 'RU', url: `${site.url}/`,
+      image: works.items.slice(0, 6).map((w) => `${site.url}/works/${w.file}-lg.webp`) },
     { '@type': 'FAQPage', mainEntity: faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) },
   ] : []), ...extra],
 };
@@ -25,6 +26,8 @@ const ld = noindex ? null : {
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={url} />}
+  {/* lets Google show large image previews next to the result */}
+  {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
   <meta name="theme-color" content="#050303" />
   {/* .ico (white mark with a soft outline) for old browsers; the SVG switches black/white with the tab theme and wins where supported */}
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
