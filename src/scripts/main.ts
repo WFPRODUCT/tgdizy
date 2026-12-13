@@ -89,6 +89,27 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
 }), { rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.reveal, [data-fan]').forEach((el) => io.observe(el));
 
+// Blog article: the order bar on phones shows after the hero and hides at the bottom order card / footer; contents highlight the current section
+const ctaBar = document.querySelector<HTMLElement>('[data-cta-bar]');
+if (ctaBar) {
+  let pastHero = false, atEnd = false;
+  const sync = () => ctaBar.classList.toggle('is-shown', pastHero && !atEnd);
+  const heroEl = document.querySelector('[data-page-hero]');
+  if (heroEl) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(heroEl);
+  const ends = [...document.querySelectorAll('[data-post-end], .footer')];
+  const seen = new Set<Element>();
+  const endIo = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); atEnd = seen.size > 0; sync(); });
+  ends.forEach((el) => endIo.observe(el));
+}
+const toc = document.querySelector<HTMLElement>('[data-toc]');
+if (toc) {
+  const tocLinks = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+  const tocIo = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) tocLinks.forEach((l) => l.classList.toggle('is-active', l.hash === `#${encodeURIComponent(e.target.id)}` || decodeURIComponent(l.hash) === `#${e.target.id}`));
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  tocLinks.forEach((l) => { const t = document.getElementById(decodeURIComponent(l.hash.slice(1))); if (t) tocIo.observe(t); });
+}
+
 // Portfolio and phone-mock pictures start loading ~1.5 screens before the section, so fast scrolling never meets empty circles
 const worksSec = document.getElementById('works');
 if (worksSec) new IntersectionObserver(([e], ob) => {

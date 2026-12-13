@@ -4,12 +4,12 @@ import Header from './Header.astro';
 import Calendar from '@lucide/astro/icons/calendar';
 import Clock from '@lucide/astro/icons/clock';
 import User from '@lucide/astro/icons/user';
-interface Props { crumbs: [string, string?][]; h1: string; lead?: string; meta?: { date: string; iso: string; minutes: number; author: string } }
-const { crumbs, h1, lead, meta } = Astro.props;
+interface Props { crumbs: [string, string?][]; h1: string; lead?: string; meta?: { date: string; iso: string; minutes: number; author: string }; left?: boolean }
+const { crumbs, h1, lead, meta, left = false } = Astro.props;
 ---
 <header class="hero-wrap">
   <Header />
-  <div class="hero page-hero">
+  <div class={`hero page-hero${left ? ' is-left' : ''}`} data-page-hero>
     <canvas class="aurora" data-aurora="hero" aria-hidden="true"></canvas>
     <div class="grain" aria-hidden="true"></div>
     <div class="nav-space" aria-hidden="true"></div>
