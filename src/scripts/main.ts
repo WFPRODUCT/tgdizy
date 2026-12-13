@@ -4,6 +4,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll<HTMLCanvasElement>('[data-aurora]').forEach(aurora);
 
 // Pointer-follow highlight (nav panel, buttons, big footer link)
+// Order buttons inside articles (.post-cta in markdown) get the same glow hover as every other button
+document.querySelectorAll<HTMLAnchorElement>('.prose .post-cta a').forEach((a) => {
+  a.classList.add('btn', 'btn-light');
+  a.dataset.glow = '';
+  a.append(Object.assign(document.createElement('i'), { className: 'glow' }));
+});
+
 document.querySelectorAll<HTMLElement>('[data-glow], [data-spot]').forEach((el) => {
   const target = el.matches('[data-spot]') ? el.querySelector<HTMLElement>('.big-text')! : el;
   el.addEventListener('pointermove', (e) => {
