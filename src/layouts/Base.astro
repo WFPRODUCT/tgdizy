@@ -1,20 +1,21 @@
 ---
 import '../styles/global.css';
 import { brand, site, faq } from '../site';
-interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonld?: boolean }
-const { title, description, path = '/', noindex = false, jsonld = false } = Astro.props;
+interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonld?: boolean; ld?: object[]; ogType?: string; image?: string }
+const { title, description, path = '/', noindex = false, jsonld = false, ld: extra = [], ogType = 'website', image = '/og.png' } = Astro.props;
 const url = new URL(path, site.url).href;
 const orgId = `${site.url}/#organization`;
-const ld = jsonld ? {
+const org = { '@type': 'Organization', '@id': orgId, name: brand.name, url: `${site.url}/`, logo: `${site.url}/logo.png`, sameAs: [brand.telegram, brand.vk],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: brand.telegram, availableLanguage: 'ru' } };
+// Organization goes on every public page; the home page adds WebSite, Service and FAQ; other pages pass their own items
+const ld = noindex ? null : {
   '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'Organization', '@id': orgId, name: brand.name, url: `${site.url}/`, logo: `${site.url}/logo.png`, sameAs: [brand.telegram, brand.vk],
-      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: brand.telegram, availableLanguage: 'ru' } },
+  '@graph': [org, ...(jsonld ? [
     { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: brand.name, inLanguage: 'ru', publisher: { '@id': orgId } },
     { '@type': 'Service', name: site.h1, serviceType: 'Дизайн аватарки для Telegram', provider: { '@id': orgId }, areaServed: 'RU', url: `${site.url}/` },
     { '@type': 'FAQPage', mainEntity: faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) },
-  ],
-} : null;
+  ] : []), ...extra],
+};
 ---
 <!doctype html>
 <html lang={site.lang}>
@@ -32,13 +33,13 @@ const ld = jsonld ? {
   <link rel="manifest" href="/site.webmanifest" />
   <noscript><style>.reveal { opacity: 1; filter: none; transform: none; }</style></noscript>
   {!noindex && <>
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content={brand.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:image" content={new URL(image, site.url).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />

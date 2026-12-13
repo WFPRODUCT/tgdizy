@@ -26,7 +26,7 @@ const tile = ([f, x, y, size, rot, front, d]: (typeof emoji)[number]) => ({ f, c
   <div class="container head reveal">
     <div>
       <Eyebrow text={works.eyebrow} />
-      <h2 id="works-title">{works.title.split('Telegram')[0]}<span class="tg-grad">Telegram</span>{works.title.split('Telegram')[1]}</h2>
+      <h2 id="works-title">{works.title.split('Telegram')[0].trimEnd()}<br /> <span class="tg-grad">Telegram</span>{works.title.split('Telegram')[1]}</h2>
     </div>
     <p>{works.text}</p>
   </div>

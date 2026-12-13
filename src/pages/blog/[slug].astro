@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import Footer from '../../components/Footer.astro';
+import SocialIcon from '../../components/SocialIcon.astro';
+import { posts, type Post } from '../../blog';
+import { site, brand } from '../../site';
+export const getStaticPaths = () => posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+const { post } = Astro.props as { post: Post };
+const { Content } = post;
+const url = `${site.url}/blog/${post.slug}/`;
+const others = posts.filter((p) => p.slug !== post.slug);
+const start = posts.findIndex((p) => p.slug === post.slug);
+const related = [others[start % others.length], others[(start + 1) % others.length]];
+const ld = [
+  { '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.h1, description: post.description, url, mainEntityOfPage: url, inLanguage: 'ru',
+    datePublished: post.date, dateModified: post.updated, image: `${site.url}/og.png`,
+    author: { '@type': 'Person', name: 'Влад Филипов', url: `${site.url}/#about` }, publisher: { '@id': `${site.url}/#organization` } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Блог', item: `${site.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: post.h1, item: url } ] },
+];
+---
+<Base title={post.title} description={post.description} path={`/blog/${post.slug}/`} ld={ld} ogType="article">
+  <PageHero crumbs={[['Главная', '/'], ['Блог', '/blog/'], [post.h1]]} h1={post.h1} lead={post.lead} meta={{ date: post.date.split('-').reverse().join('.'), iso: post.date, minutes: post.minutes, author: 'Влад Филипов' }} />
+  <main>
+    <div class="container">
+      <article class="prose">
+        <Content />
+      </article>
+      <aside class="post-end reveal">
+        <div class="grain" aria-hidden="true"></div>
+        <p class="post-end-title">Нужна аватарка, на которую нажимают?</p>
+        <p>Напишите тему канала в Telegram. Предложим идею, назовём цену и сделаем за 1–3 дня, от 1500 ₽.</p>
+        <div class="post-end-actions">
+          <a class="btn btn-light" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />Заказать аватарку<i class="glow"></i></a>
+          <a class="btn btn-ghost" href="/#works" data-glow>Смотреть работы<i class="glow"></i></a>
+        </div>
+      </aside>
+    </div>
+    <section class="section related" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title" class="related-title">Читайте также</h2>
+        <div class="post-grid is-two">{related.map((p, i) => <PostCard post={p} i={i} />)}</div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

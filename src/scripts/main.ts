@@ -68,7 +68,7 @@ if (topbar) {
     if (!e.isIntersecting) return;
     links.forEach((l) => l.classList.toggle('active', l.hash === `#${e.target.id}`));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach((l) => { const t = document.querySelector(l.hash); if (t) spy.observe(t); });
+  links.forEach((l) => { const t = l.hash && l.pathname === location.pathname ? document.querySelector(l.hash) : null; if (t) spy.observe(t); });
 }
 
 // Hero brand shape drifts a little after the cursor
@@ -316,12 +316,11 @@ if (!reduce) {
 // Chat-list mock: a new chat rises to the top every few seconds, like a live Telegram feed
 const feed = document.querySelector<HTMLElement>('[data-feed]');
 if (feed && !reduce) {
-  let visible = false, hover = false;
+  // runs by itself in a loop; no pause on hover or tap (a tap on phones used to freeze it)
+  let visible = false;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(feed);
-  feed.addEventListener('pointerenter', () => { hover = true; });
-  feed.addEventListener('pointerleave', () => { hover = false; });
   setInterval(() => {
-    if (!visible || hover || document.hidden) return;
+    if (!visible || document.hidden) return;
     const li = feed.lastElementChild as HTMLElement;
     const d = new Date();
     li.querySelector('time')!.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;

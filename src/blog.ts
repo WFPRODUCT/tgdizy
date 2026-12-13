@@ -1,0 +1,18 @@
+// Blog posts live in src/content/blog/*.md. Frontmatter: title (≤60), description (120–160), h1, lead, date, updated, tag, covers (3 works)
+type Front = { title: string; description: string; h1: string; lead: string; date: string; updated: string; tag: string; covers: string[] };
+const files = import.meta.glob<{ frontmatter: Front; Content: any; rawContent: () => string }>('./content/blog/*.md', { eager: true });
+export const posts = Object.entries(files)
+  .map(([p, m]) => {
+    const words = m.rawContent().replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    return { slug: p.split('/').pop()!.replace(/\.md$/, ''), ...m.frontmatter, Content: m.Content, minutes: Math.max(3, Math.round(words / 180)) };
+  })
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+export type Post = (typeof posts)[number];
+export const blogPage = {
+  title: 'Блог о Telegram-каналах: оформление и продвижение',
+  description: 'Как создать, назвать, оформить и раскрутить Telegram-канал. Практичные статьи с примерами аватарок и разбором ошибок от дизайнера tgdizy.',
+  h1: 'Блог о Telegram-каналах',
+  lead: 'Пишем о том, как запустить канал, оформить его и привести первых подписчиков. С примерами из наших работ.',
+};
+export const blogUpdated = () => posts.reduce((m, p) => (p.updated > m ? p.updated : m), '0');
+export const ruDate = (d: string) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
