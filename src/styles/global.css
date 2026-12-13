@@ -136,6 +136,7 @@ img, svg { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; transition: none; } }
 .hero h1 .grad { background: linear-gradient(100deg, #fff 0%, #ffd1dc 30%, #ff5c7f 55%, #ffb36b 80%, #fff 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: word .85s both var(--ease), grad 6s ease-in-out infinite alternate; padding: .08em 0 .24em; margin: -.08em 0 -.24em; }
+.hero h1 .grad { font-weight: 700; letter-spacing: -.03em; }
 .tg-grad { background: linear-gradient(100deg, #8fd3ff 0%, #2aabee 30%, #3b82f6 55%, #a5e4ff 80%, #2aabee 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: grad 5s ease-in-out infinite alternate; padding: .06em 0 .2em; margin: -.06em 0 -.2em; }
 #works-title .tg-grad { font-weight: 700; }
 .red-grad { background: linear-gradient(100deg, #ff8a9e 0%, #e0234e 30%, #b3123a 55%, #ff9aa9 80%, #e0234e 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: grad 5s ease-in-out infinite alternate; padding: .06em 0 .2em; margin: -.06em 0 -.2em; }
