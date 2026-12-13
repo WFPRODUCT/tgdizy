@@ -2,13 +2,15 @@
 import Left from '@lucide/astro/icons/chevron-left';
 import Right from '@lucide/astro/icons/chevron-right';
 import X from '@lucide/astro/icons/x';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Eyebrow from './Eyebrow.astro';
 import SocialIcon from './SocialIcon.astro';
 import TelegramShowcase from './showcase/Telegram.astro';
 import VkShowcase from './showcase/Vk.astro';
+import GridShowcase from './showcase/Grid.astro';
 import { brand, works, copy } from '../site';
 // device mock on the promo card, chosen per site in works.showcase
-const Showcase = ({ telegram: TelegramShowcase, vk: VkShowcase } as Record<string, typeof TelegramShowcase>)[works.showcase];
+const Showcase = ({ telegram: TelegramShowcase, vk: VkShowcase, grid: GridShowcase } as Record<string, typeof TelegramShowcase>)[works.showcase];
 // Emoji in glass tiles on the blue card: [file, left %, top %, size px, rotation, front?, float delay]
 const emoji: [string, number, number, number, number, boolean, number][] = [
   ['fire_1f525', 33, 56, 280, -12, false, 0],
@@ -22,6 +24,9 @@ const tile = ([f, x, y, size, rot, front, d]: (typeof emoji)[number]) => ({ f, c
 // Alt texts vary the wording so each picture describes itself without repeating one phrase 35 times
 const altFor = (n: string, i: number) => copy.workAlts[i % copy.workAlts.length].replace('{name}', n);
 const [titleHead, titleTail] = works.title.split(works.accent);
+// Optional works.initial in site.ts: show only the first N works and a «Показать все» button under them
+const initial = 'initial' in works ? (works as any).initial as number : works.items.length;
+const more = works.items.length - initial;
 ---
 <section class="section works" id="works" aria-labelledby="works-title">
   <div class="container head reveal">
@@ -34,14 +39,19 @@ const [titleHead, titleTail] = works.title.split(works.accent);
   <div class="container">
     <ul class="gallery" data-gallery>
       {works.items.map((w, i) => (
-        <li class="work reveal" style={`transition-delay:${(i % 6) * 0.05}s`}>
+        <li class="work reveal" style={`transition-delay:${(i % 6) * 0.05}s`} hidden={i >= initial}>
           <button type="button" class="ava" data-tilt data-src={`/works/${w.file}-lg.webp`} data-name={w.name} aria-label={`Открыть работу ${w.name}`}>
-            <img src={`/works/${w.file}.webp`} srcset={`/works/${w.file}-md.webp 240w, /works/${w.file}.webp 400w`} sizes="(max-width: 767px) 31vw, (max-width: 1024px) 23vw, 200px" width="400" height="400" alt={altFor(w.name, i)} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={`/works/${w.file}.webp`} srcset={`/works/${w.file}-md.webp 240w, /works/${w.file}.webp 400w`} sizes={works.shape === 'square' ? '(max-width: 1023px) 46vw, 290px' : '(max-width: 767px) 31vw, (max-width: 1024px) 23vw, 200px'} width="400" height="400" alt={altFor(w.name, i)} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
           </button>
           <span class="work-name">{w.name}</span>
         </li>
       ))}
     </ul>
+    {more > 0 && (
+      <div class="works-more">
+        <button type="button" class="works-more-btn" data-works-more>Показать все<ArrowUpRight size={16} aria-hidden="true" /></button>
+      </div>
+    )}
 
     <div class="preview reveal">
       <div class="preview-bg" aria-hidden="true">

@@ -911,11 +911,26 @@ img, svg { display: block; }
 /* Square portfolio tiles (works.shape = 'square' in site.ts): for layouts and covers, which a circle would crop */
 [data-works="square"] .ava { border-radius: 18px; }
 [data-works="square"] .ava::after { border-radius: 30%; }
-[data-works="square"] .work { width: calc((100% - 4 * 24px) / 5); }
+[data-works="square"] .work { width: calc((100% - 3 * 24px) / 4); }
 [data-works="square"] .post-works img { border-radius: 16px; }
 [data-works="square"] .post-cover img { border-radius: 18px; }
 [data-works="square"] .ava-stack img { border-radius: 10px; }
 [data-works="square"] .capsule img { border-radius: .14em; }
-@media (max-width: 1023px) { [data-works="square"] .work { width: calc((100% - 3 * 24px) / 4); } }
-@media (max-width: 767px) { [data-works="square"] .work { width: calc((100% - 2 * 14px) / 3); } [data-works="square"] .ava { border-radius: 12px; } }
-@media (max-width: 360px) { [data-works="square"] .work { width: calc((100% - 2 * 10px) / 3); } }
+@media (max-width: 1023px) { [data-works="square"] .work { width: calc((100% - 24px) / 2); } }
+@media (max-width: 767px) { [data-works="square"] .work { width: calc((100% - 14px) / 2); } [data-works="square"] .ava { border-radius: 14px; } }
+@media (max-width: 360px) { [data-works="square"] .work { width: calc((100% - 10px) / 2); } }
+
+/* Hero capsule in 'covers' mode: one group cover fills the pill, covers slide in one at a time (main.ts) */
+.capsule-covers { --cw: 2.3em; padding: 0; width: var(--cw); }
+.capsule-cover-track { display: flex; height: 100%; transform: translateX(calc(var(--i, 0) * var(--cw) * -1)); transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
+.capsule-cover-track.no-anim { transition: none; }
+.capsule-covers img { flex: none; width: var(--cw); height: 100%; margin: 0; border-radius: 0; object-fit: cover; }
+/* «Показать все работы» under the first batch of works (works.initial in site.ts) */
+.gallery .work[hidden] { display: none; }
+.works-more { display: flex; justify-content: center; margin-top: 48px; }
+.works-more-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px 10px 18px; border: 0; border-radius: 12px; background: #1c1c1c; color: rgba(255, 255, 255, .9); font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s; }
+.works-more-btn:hover { background: #262626; color: #fff; }
+.works-more-btn svg { transition: transform .25s var(--ease); }
+.works-more-btn:hover svg { transform: translate(2px, -2px); }
+.works-more-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, .55); outline-offset: 3px; }
+@media (max-width: 767px) { .works-more { margin-top: 32px; } }

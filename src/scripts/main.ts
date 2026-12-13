@@ -447,4 +447,26 @@ if (!reduce) {
   document.querySelectorAll<HTMLElement>('[data-blur-text]').forEach((el) => { el.classList.add('armed'); blurIo.observe(el); });
 }
 
+// Hero capsule with group covers: slides to the next cover every few seconds while the hero is on screen.
+// The track ends with a copy of the first cover, so after it the track jumps back to the start unseen.
+const capTrack = document.querySelector<HTMLElement>('[data-capsule-track]');
+if (capTrack) {
+  const last = capTrack.children.length - 1;
+  let i = last, t = 0;
+  const set = (n: number, anim = true) => { capTrack.classList.toggle('no-anim', !anim); capTrack.style.setProperty('--i', String(n)); };
+  set(i, false);
+  const step = () => {
+    i -= 1; set(i);
+    if (i === 0) setTimeout(() => { i = last; set(i, false); }, 950);
+  };
+  new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) t = window.setInterval(step, 2600); }).observe(capTrack);
+}
 
+// «Показать все работы»: reveal the hidden works (they fade in through the usual .reveal observer) and drop the button
+document.querySelector<HTMLButtonElement>('[data-works-more]')?.addEventListener('click', (e) => {
+  const btn = e.currentTarget as HTMLButtonElement;
+  const hiddenWorks = [...document.querySelectorAll<HTMLElement>('.gallery .work[hidden]')];
+  hiddenWorks.forEach((li) => li.removeAttribute('hidden'));
+  btn.parentElement!.remove();
+  hiddenWorks[0]?.querySelector<HTMLElement>('.ava')?.focus({ preventScroll: true });
+});

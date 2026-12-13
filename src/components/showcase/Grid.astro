@@ -1,0 +1,64 @@
+---
+// Showcase for any portfolio: a phone with a grid of works, and a "camera" that glides over the grid,
+// moving from work to work and zooming in and out. Uses the first 24 works from works.items.
+import { works } from '../../site';
+const cols = 4;
+const items = works.items.filter((w) => !('hideInHero' in w && w.hideInHero)).slice(0, cols * 6);
+---
+<div class="phone">
+  <div class="phone-in grid-screen">
+    <div class="status">
+      <span>9:41</span>
+      <i class="island"></i>
+      <span class="status-icons">
+        <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg viewBox="0 0 27 12" width="27" height="12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".4"/></svg>
+      </span>
+    </div>
+    <div class="cam" data-cam>
+      <div class="cam-grid" style={`--cols:${cols}`}>
+        {items.map((w) => <img src={`/works/${w.file}-md.webp`} srcset={`/works/${w.file}-md.webp 240w, /works/${w.file}.webp 400w`} sizes="150px" width="240" height="240" alt="" loading="lazy" decoding="async" />)}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Camera path: each stop is [tile index, zoom]. The grid glides to the stop, rests, then moves on.
+  // Only transform changes, so the motion stays smooth; it pauses while the phone is off screen.
+  const cam = document.querySelector<HTMLElement>('[data-cam]');
+  const grid = cam?.querySelector<HTMLElement>('.cam-grid');
+  if (cam && grid) {
+    const stops: [number, number][] = [[5, 1], [10, 1.45], [9, .62], [14, 1.1], [19, 1.5], [17, .7], [6, 1.25], [11, .62], [21, 1.15], [12, 1.4], [2, .75]];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let k = 0, timer = 0;
+    const go = (n: number, animate = true) => {
+      const [idx, zoom] = stops[n];
+      const tile = grid.children[idx] as HTMLElement;
+      if (!tile) return;
+      const vw = cam.clientWidth, vh = cam.clientHeight, gw = grid.offsetWidth, gh = grid.offsetHeight;
+      const s = Math.max(zoom, vw / gw, vh / gh);
+      const cx = tile.offsetLeft + tile.offsetWidth / 2, cy = tile.offsetTop + tile.offsetHeight / 2;
+      const x = Math.min(0, Math.max(vw - gw * s, vw / 2 - cx * s));
+      const y = Math.min(0, Math.max(vh - gh * s, vh / 2 - cy * s));
+      grid.style.transition = animate ? '' : 'none';
+      grid.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+    };
+    go(0, false);
+    if (!reduce) {
+      new IntersectionObserver(([e]) => {
+        clearInterval(timer);
+        if (e.isIntersecting) timer = window.setInterval(() => { k = (k + 1) % stops.length; go(k); }, 3800);
+      }).observe(cam);
+    }
+    addEventListener('resize', () => go(k, false));
+  }
+</script>
+
+<style>
+  .grid-screen { background: #0e0e0e; }
+  .cam { position: relative; height: 366px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 82%, transparent); }
+  .cam-grid { display: grid; grid-template-columns: repeat(var(--cols), 150px); gap: 10px; width: max-content; padding: 10px; transform-origin: 0 0; transition: transform 2.6s cubic-bezier(.65, 0, .35, 1); }
+  .cam-grid img { display: block; width: 150px; height: 150px; border-radius: 14px; background: #1a1a1a; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+  @media (max-width: 1023px) { .cam { height: 330px; } }
+</style>
