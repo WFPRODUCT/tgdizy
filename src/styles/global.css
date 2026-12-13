@@ -95,7 +95,7 @@ img, svg { display: block; }
 .topbar.is-fixed::before { content: ''; position: absolute; inset: 0 0 auto; height: 44px; z-index: -1; pointer-events: none; background: linear-gradient(#000 30%, transparent); }
 .nav-panel::before, .nav-panel::after { display: none; }
 .nav-panel { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
-.topbar.is-fixed .nav-panel { height: 64px; background: rgba(10, 10, 10, .55); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 50px -18px rgba(0, 0, 0, .9); }
+.topbar.is-fixed .nav-panel { height: 64px; background: rgba(10, 10, 10, .55); backdrop-filter: blur(28px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 50px -18px rgba(0, 0, 0, .9); }
 .topbar.is-fixed .nav-cta { min-height: 44px; }
 @keyframes navDown { from { transform: translateY(-120%); opacity: 0; } to { transform: none; opacity: 1; } }
 .menu a.active, .menu a[aria-current] { opacity: 1; filter: none; }
@@ -103,7 +103,7 @@ img, svg { display: block; }
 .nav-wrap { position: relative; margin-top: 0; border-radius: var(--radius-xl); animation: rise .9s .1s backwards var(--ease); z-index: 5; }
 .nav-wrap::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--x, -999px) var(--y, 0), rgba(255, 255, 255, .25), transparent 60%); opacity: 0; transition: opacity .15s; pointer-events: none; }
 .nav-wrap:hover::before { opacity: .6; }
-.nav-panel { position: relative; display: flex; align-items: center; gap: 24px; height: var(--nav-h); padding: 0 20px 0 24px; border-radius: var(--radius-xl); background: rgba(0, 0, 0, .35); backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); }
+.nav-panel { position: relative; display: flex; align-items: center; gap: 24px; height: var(--nav-h); padding: 0 20px 0 24px; border-radius: var(--radius-xl); background: rgba(0, 0, 0, .35); backdrop-filter: blur(24px) saturate(1.5); }
 .nav-panel::before, .nav-panel::after { content: ''; position: absolute; inset: 0; width: 50%; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(165deg, rgba(255, 255, 255, .6) .05%, transparent 30%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .nav-panel::after { left: auto; right: 0; background: linear-gradient(165deg, transparent 70%, rgba(255, 255, 255, .6) 99.95%); }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -.2px; flex: none; min-height: 44px; }
@@ -139,7 +139,7 @@ img, svg { display: block; }
 /* phones: the mark sits behind the «Смотреть работы» button, whose glass blurs it */
 @media (max-width: 767px) {
   .hero-mark { width: 120px; right: 14px; bottom: -14px; }
-  .hero-actions .btn-ghost { background: rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+  .hero-actions .btn-ghost { background: rgba(255, 255, 255, .06); backdrop-filter: blur(14px) saturate(1.3); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; transition: none; } }
 .hero h1 .grad { background: linear-gradient(100deg, #fff 0%, #ffd1dc 30%, #ff5c7f 55%, #ffb36b 80%, #fff 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: word .85s both var(--ease), grad 6s ease-in-out infinite alternate; padding: .08em 0 .24em; margin: -.08em 0 -.24em; }
@@ -160,7 +160,7 @@ img, svg { display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 72px; animation: rise 1s .6s backwards var(--ease); }
 
 /* Mobile menu (side sheet, swipe right to close) */
-.sheet-backdrop { position: fixed; inset: 0; z-index: 99; background: rgba(0, 0, 0, .6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 99; background: rgba(0, 0, 0, .6); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .25s; }
 .sheet { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(100%, 420px); display: flex; flex-direction: column; padding: 24px 24px max(24px, calc(env(safe-area-inset-bottom) + 16px)); overflow-y: auto; overscroll-behavior: contain; background: #111; transform: translateX(100%); transition: transform .3s var(--ease); touch-action: pan-y; }
 .menu-open .sheet { transform: translateX(var(--drag, 0px)); }
 .menu-open .sheet-backdrop { opacity: 1; pointer-events: auto; }
@@ -237,10 +237,10 @@ img, svg { display: block; }
 .emo-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .emo { position: absolute; width: var(--s); aspect-ratio: 1; display: grid; place-items: center; border-radius: 28%; rotate: var(--r);
   background: linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .04)); border: 1px solid rgba(255, 255, 255, .22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 18px 40px -12px rgba(0, 0, 0, .55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 18px 40px -12px rgba(0, 0, 0, .55); backdrop-filter: blur(12px);
   animation: emoFloat 7s ease-in-out infinite alternate; }
 .emo img { width: 62%; height: auto; }
-.emo-back { filter: blur(4px); opacity: .75; backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05)); }
+.emo-back { filter: blur(4px); opacity: .75; backdrop-filter: none; background: linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05)); }
 .emo-front { filter: blur(2.5px); opacity: .9; }
 /* depth: the small star and the surprised face stay sharp, the rest is out of focus */
 .emo-layer .emo-front:nth-child(1), .emo-layer .emo-front:nth-child(2) { filter: none; opacity: 1; }
