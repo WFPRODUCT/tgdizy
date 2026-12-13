@@ -989,3 +989,17 @@ img, svg { display: block; }
 @media (max-width: 339px) { [data-works="card"] .lightbox-media { height: min(calc(88dvh - 240px), calc((100vw - 24px) * 4 / 3)); } }
 /* Hero capsule with logos (works.capsuleLogos): the logos slide like the works, a thin dark ring separates them */
 .capsule-logos img { box-shadow: 0 0 0 .025em rgba(0, 0, 0, .55); }
+/* works.shape 'wide': 16:9 YouTube thumbnails, 3 in a row on PC, 2 on tablets, 1 on phones; the lightbox shows the whole picture */
+[data-works="wide"] .ava { aspect-ratio: 16 / 9; border-radius: 16px; }
+[data-works="wide"] .ava::after { border-radius: 16px; }
+[data-works="wide"] .ava img { object-fit: cover; }
+[data-works="wide"] .work { width: calc((100% - 2 * 24px) / 3); }
+[data-works="wide"] .post-works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-works="wide"] .post-works img { aspect-ratio: 16 / 9; border-radius: 12px; object-fit: cover; }
+[data-works="wide"] .post-cover img { border-radius: 12px; object-fit: cover; }
+[data-works="wide"] .lightbox { width: min(92vw, 1000px, calc((92dvh - 150px) * 16 / 9)); }
+[data-works="wide"] .lightbox-media { aspect-ratio: 16 / 9; }
+[data-works="wide"] .lightbox img { object-fit: contain; }
+@media (max-width: 1023px) { [data-works="wide"] .work { width: calc((100% - 24px) / 2); } }
+@media (max-width: 767px) { [data-works="wide"] .work { width: 100%; } [data-works="wide"] .ava { border-radius: 14px; } }
+@media (max-width: 379px) { [data-works="wide"] .lightbox { width: calc(100vw - 24px); } [data-works="wide"] .lightbox-media { aspect-ratio: 16 / 9; height: auto; } }
