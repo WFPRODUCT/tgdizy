@@ -43,3 +43,7 @@ GitHub-репозиторий + GitHub Pages (`.github/workflows/deploy.yml` у�
 - `shape: 'square'` — работы квадратными плитками, 4 в ряд на ПК и 2 на телефоне (для макетов и обложек). По умолчанию `'circle'`.
 - `capsule: 'covers'` — в капсуле в заголовке листаются обложки из `works.groups` (файлы `public/covers/<имя>-sm.webp`).
 - `initial: 8` — сколько работ показать сразу, остальные по кнопке «Показать все».
+
+## Фавикон и картинка для ссылок
+
+og.png и фавиконы (favicon.ico, favicon.svg, apple-touch-icon.png, icon-192/512, logo.png) одинаковые на всех сайтах: логотип на чёрном фоне, копируются из tgdizy как есть. Не запускайте scripts/assets.mjs — он перезапишет их другой версией.
