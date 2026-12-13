@@ -13,6 +13,8 @@ const year = new Date(import.meta.env.BUILD_DATE ?? Date.now()).getFullYear();
     </a>
     <div class="footer-lower">
       <div class="footer-cta">
+        <canvas class="aurora" data-aurora="cta" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
         <h2>{footer.ctaTitle}</h2>
         <p>{footer.ctaText}</p>
         <a class="btn btn-light" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />Заказать аватарку<i class="glow"></i></a>

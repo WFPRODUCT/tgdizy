@@ -20,7 +20,7 @@ const tagline = about.tagline.split(' ');
       <h2 id="about-title" class="namehero-name">
         <span class="namehero-line">{letters(first, 0).map((l) => <span class="bl" style={`--d:${l.d}s;--b:${l.b}em`}>{l.ch}</span>)}</span>
         <span class="sr-only"> </span>
-        <span class="namehero-line">{letters(last, first.length).map((l) => <span class="bl" style={`--d:${l.d}s;--b:${l.b}em`}>{l.ch}</span>)}</span>
+        <span class="namehero-line">{letters(last, first.length).map((l) => <span class="bl" style={`--d:${l.d}s;--b:${l.b}em`}>{l.ch}</span>)}<span class="bl namehero-dot" aria-hidden="true" style={`--d:${(first.length + last.length) * 0.08}s;--b:0.035em`}></span></span>
       </h2>
       <span class="namehero-photo"><img src="/about/mark.webp" width="320" height="320" alt={about.name} loading="lazy" decoding="async" /></span>
     </div>

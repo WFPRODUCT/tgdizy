@@ -137,6 +137,7 @@ img, svg { display: block; }
 @media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; transition: none; } }
 .hero h1 .grad { background: linear-gradient(100deg, #fff 0%, #ffd1dc 30%, #ff5c7f 55%, #ffb36b 80%, #fff 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: word .85s both var(--ease), grad 6s ease-in-out infinite alternate; padding: .08em 0 .24em; margin: -.08em 0 -.24em; }
 .tg-grad { background: linear-gradient(100deg, #8fd3ff 0%, #2aabee 30%, #3b82f6 55%, #a5e4ff 80%, #2aabee 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: grad 5s ease-in-out infinite alternate; padding: .06em 0 .2em; margin: -.06em 0 -.2em; }
+#works-title .tg-grad { font-weight: 700; }
 .red-grad { background: linear-gradient(100deg, #ff8a9e 0%, #e0234e 30%, #b3123a 55%, #ff9aa9 80%, #e0234e 100%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: grad 5s ease-in-out infinite alternate; padding: .06em 0 .2em; margin: -.06em 0 -.2em; }
 @keyframes grad { to { background-position: 100% 0; } }
 .capsule { display: inline-flex; align-items: center; vertical-align: middle; width: 1.94em; height: .86em; padding: 0 .08em; margin: -.1em 0 0; border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 10px 30px rgba(0, 0, 0, .35); backdrop-filter: blur(8px); animation: capsule .9s both var(--ease); }
@@ -250,6 +251,8 @@ img, svg { display: block; }
 .status-icons { display: flex; align-items: center; gap: 6px; }
 .status-icons svg { fill: currentColor; }
 .island { position: absolute; left: 50%; top: 11px; translate: -50%; width: 112px; height: 32px; border-radius: 20px; background: #000; }
+/* narrow phone mock: smaller island and side padding, so the signal / battery icons keep clear of it */
+@media (max-width: 767px) { .status { padding: 4px 22px 0 28px; } .island { top: 12px; width: 86px; height: 26px; } }
 .tg-top { display: flex; align-items: center; gap: 14px; padding: 6px 12px 8px 16px; color: #6c7883; }
 .tg-search { flex: 1; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 18px; background: #242f3d; color: #6c7883; font-size: 14px; }
 .chat-window { height: 324px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
@@ -278,7 +281,14 @@ img, svg { display: block; }
 .lightbox[open] { opacity: 1; transform: none; }
 @starting-style { .lightbox[open] { opacity: 0; transform: scale(.96); } }
 .lightbox::backdrop { background: rgba(0, 0, 0, .82); backdrop-filter: blur(8px); }
-.lightbox img { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius-lg); background: #151515; }
+/* the frame holds the loading shimmer, so a step never shows an empty card while the next work loads */
+.lightbox-media { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-lg); background: #151515 linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .06) 50%, transparent 70%) 0 0 / 200% 100%; animation: skel 1.4s linear infinite; touch-action: pan-y; }
+.lightbox-media.is-ready { animation: none; background-image: none; }
+.lightbox img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.lightbox img:not([src]) { visibility: hidden; }
+.lightbox-error { position: absolute; inset: 0; display: none; place-items: center; padding: 24px; text-align: center; font: 300 13px/19px var(--mono); color: var(--muted); }
+.lightbox-media.is-error { animation: none; background-image: none; }
+.lightbox-media.is-error .lightbox-error { display: grid; }
 .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
 .lightbox-title { display: flex; flex-direction: column; min-width: 0; }
 .lightbox-title b { font-size: 18px; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -342,7 +352,10 @@ img, svg { display: block; }
 .big-text span { position: absolute; inset: 0; padding: inherit; color: #fff; -webkit-mask-image: radial-gradient(circle 360px at var(--x, 50%) var(--y, 50%), #fff 0%, transparent 90%); mask-image: radial-gradient(circle 360px at var(--x, 50%) var(--y, 50%), #fff 0%, transparent 90%); }
 .big-caption { margin-top: 24px; font: 300 12px/16px var(--mono); letter-spacing: -.3px; opacity: .55; }
 .footer-lower { display: grid; grid-template-columns: 4fr 8fr; border-top: 1px solid var(--line); }
-.footer-cta { padding: 80px 64px; border-right: 1px solid var(--line); background: #121212; display: flex; flex-direction: column; align-items: flex-start; }
+.footer-cta { position: relative; overflow: hidden; isolation: isolate; padding: 80px 64px; border-right: 1px solid var(--line); background: linear-gradient(90deg, #050303, var(--accent-deep), #050303); display: flex; flex-direction: column; align-items: flex-start; }
+/* the same moving crimson aurora + grain as the hero banner */
+.footer-cta > .aurora, .footer-cta > .grain { z-index: -1; }
+.footer-cta p { color: rgba(255, 255, 255, .7); }
 .footer-cta h2 { font-size: 24px; line-height: 32px; font-weight: 600; margin-bottom: 16px; }
 .footer-cta p { font: 300 14px/21px var(--mono); color: var(--muted); margin-bottom: 32px; }
 .footer-links { padding: 80px 64px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 64px; }
@@ -452,9 +465,10 @@ img, svg { display: block; }
   .link-groups ul { flex-wrap: wrap; }
   .footer-cta { border-right: 0; border-bottom: 1px solid var(--line); padding: 48px 24px; }
   .footer-links { padding: 48px 24px 32px; gap: 48px; }
-  .big-link { padding: 64px 16px; }
+  .big-link { padding: 48px 16px; }
   .big-text { font-size: 44px; letter-spacing: -1px; }
-  .big-caption { margin-top: 24px; }
+  /* phones already have the Telegram buttons in the bottom bar: only the name stays, centred */
+  .big-caption { display: none; }
   .credits { flex-direction: column; }
   .faq-item summary { font-size: 17px; line-height: 24px; gap: 12px; }
   .chat { padding: 0 12px; }
@@ -484,7 +498,8 @@ img, svg { display: block; }
 @media (max-width: 767px) {
   .lightbox { width: min(84vw, 360px, calc(88dvh - 150px)); }
   .lightbox-card { padding: 10px; border-radius: 24px; background: #111; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 80px rgba(0, 0, 0, .6); }
-  .lightbox img { border-radius: 16px; touch-action: pan-y; user-select: none; -webkit-user-drag: none; will-change: transform; }
+  .lightbox-media { border-radius: 16px; }
+  .lightbox img { will-change: transform; }
   .lightbox-card { overflow: hidden; }
   .lightbox-bar { margin-top: 12px; padding: 0 4px; gap: 10px; }
   .lightbox-title b { font-size: 16px; line-height: 20px; }
@@ -573,11 +588,11 @@ img, svg { display: block; }
 
 /* Skeletons: avatars show a soft moving shimmer until the picture arrives, then fade in */
 @keyframes skel { from { background-position: 150% 0; } to { background-position: -50% 0; } }
-.ava, .chat img, .lightbox img { background: #151515 linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .06) 50%, transparent 70%) 0 0 / 200% 100%; animation: skel 1.4s linear infinite; }
-.ava img, .chat img, .lightbox img { transition: opacity .45s var(--ease); }
-.ava img.is-loading, .lightbox img.is-loading { opacity: 0; }
-.ava.is-ready, .chat img.is-ready, .lightbox img.is-ready { animation: none; background-image: none; }
-@media (prefers-reduced-motion: reduce) { .ava, .chat img, .lightbox img { animation: none; } }
+.ava, .chat img { background: #151515 linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .06) 50%, transparent 70%) 0 0 / 200% 100%; animation: skel 1.4s linear infinite; }
+.ava img, .chat img { transition: opacity .45s var(--ease); }
+.ava img.is-loading { opacity: 0; }
+.ava.is-ready, .chat img.is-ready { animation: none; background-image: none; }
+@media (prefers-reduced-motion: reduce) { .ava, .chat img, .lightbox-media { animation: none; } }
 
 /* Hero proof: avatar stack + counter under the hero buttons */
 .hero-proof { display: flex; margin-top: 40px; align-items: center; gap: 14px; white-space: nowrap; animation: rise 1s .75s backwards var(--ease); }
@@ -596,10 +611,6 @@ img, svg { display: block; }
 }
 
 
-/* Liquid text: accent phrases melt into each other (blur + alpha threshold = gooey edges) */
-.morph { position: relative; display: block; height: 1lh; font-weight: 700; letter-spacing: -.02em; filter: url(#goo) blur(.6px); }
-.morph > .red-grad { position: absolute; inset: 0; padding: 0; margin: 0; white-space: nowrap; text-align: center; }
-.morph > .red-grad + .red-grad { opacity: 0; }
 
 /* About as a big-name hero: letters blur in from above, oval portrait over the centre */
 #about { position: relative; isolation: isolate; overflow: clip; }
@@ -609,6 +620,8 @@ img, svg { display: block; }
 .namehero-name .namehero-line:first-child { color: #5c5c5c; }
 .namehero-line { position: relative; display: block; }
 .namehero-name .bl { filter: blur(var(--b, 0)); }
+/* lime full stop after the surname, softly blurred like the outer letters */
+.namehero-dot { display: inline-block; width: .15em; height: .15em; margin-left: .03em; border-radius: 50%; background: #a3e635; vertical-align: baseline; }
 .namehero-photo { position: absolute; z-index: 1; left: 50%; top: 50%; width: .6em; height: 1.02em; translate: -50% -50%; border-radius: 999px; overflow: hidden; background: #151515; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .06); }
 /* the photo sits smaller inside the oval: whole frame at the bottom, a blurred copy fills the space above */
 .namehero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 35%; }

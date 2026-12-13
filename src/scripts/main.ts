@@ -158,51 +158,96 @@ if (sheet && opener) {
   });
 }
 
-// Portfolio lightbox
+// Portfolio lightbox. Neighbours are fetched and decoded ahead; a step slides the picture out inside its frame,
+// the frame shimmers if the next one is still loading, and the new picture slides in only once it is fully decoded.
 const box = document.querySelector<HTMLDialogElement>('[data-lightbox]');
 const items = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery] button')];
 if (box && items.length) {
-  const img = box.querySelector('img')!, title = box.querySelector('b')!;
-  let idx = 0;
-  const show = (i: number) => {
-    idx = (i + items.length) % items.length;
-    const b = items[idx];
-    if (img.getAttribute('src') !== b.dataset.src) { img.classList.add('is-loading'); img.classList.remove('is-ready'); img.src = b.dataset.src!; skeleton(img); } img.alt = `Аватарка для Telegram-канала ${b.dataset.name}`; title.textContent = b.dataset.name!;
+  const media = box.querySelector<HTMLElement>('.lightbox-media')!, img = media.querySelector('img')!, title = box.querySelector('b')!;
+  const n = items.length, wrap = (i: number) => (i % n + n) % n;
+  const cache = new Map<string, Promise<boolean>>();
+  const load = (i: number): Promise<boolean> => {
+    const src = items[wrap(i)].dataset.src!;
+    let p = cache.get(src);
+    if (!p) {
+      const im = new Image(); im.decoding = 'async'; im.src = src;
+      p = im.decode().then(() => true, () => new Promise<boolean>((r) => {
+        if (im.complete) r(im.naturalWidth > 0); else { im.onload = () => r(true); im.onerror = () => r(false); }
+      }));
+      p.then((ok) => { if (!ok) cache.delete(src); }); // a failed picture is retried next time
+      cache.set(src, p);
+    }
+    return p;
   };
-  items.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
-  box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(idx + Number(b.dataset.step))));
+  const ahead = (i: number) => { load(i + 1); load(i - 1); setTimeout(() => { load(i + 2); load(i - 2); }, 300); };
+  // warm the first picture as soon as the visitor points at / touches a work
+  items.forEach((b, i) => { b.addEventListener('pointerenter', () => load(i), { once: true }); b.addEventListener('touchstart', () => load(i), { once: true, passive: true }); });
+
+  let idx = 0, busy = false, queued = 0, token = 0;
+  const label = () => { const b = items[idx]; img.alt = `Аватарка для Telegram-канала ${b.dataset.name}`; title.textContent = b.dataset.name!; };
+  const state = (s: 'loading' | 'ready' | 'error') => { media.classList.toggle('is-ready', s === 'ready'); media.classList.toggle('is-error', s === 'error'); };
+  const off = (x: number) => `translateX(${x}px)`;
+  const anim = (x0: number, o0: number, x1: number, o1: number, ms: number, easing: string) =>
+    img.animate([{ transform: off(x0), opacity: o0 }, { transform: off(x1), opacity: o1 }], { duration: reduce ? 0 : ms, easing, fill: 'forwards' }).finished;
+  const clear = () => img.getAnimations().forEach((a) => a.cancel());
+  // put the picture of `i` in place (already decoded, or the error / shimmer state)
+  const place = async (i: number) => {
+    const my = ++token, src = items[i].dataset.src!;
+    const ok = await load(i);
+    if (my !== token) return false;
+    if (ok) { img.src = src; state('ready'); } else { img.removeAttribute('src'); state('error'); }
+    return true;
+  };
+
+  const open = async (i: number) => {
+    idx = wrap(i); label(); clear(); busy = false; queued = 0;
+    if (img.getAttribute('src') !== items[idx].dataset.src) { img.removeAttribute('src'); state('loading'); }
+    box.showModal();
+    img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 0 : 220 });
+    if (await place(idx)) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 0 : 220 });
+    ahead(idx);
+  };
+
+  // dir: 1 = next, -1 = previous; fromX: where a swipe left the picture (px)
+  const step = async (dir: number, fromX = 0) => {
+    if (busy) { queued = Math.max(-3, Math.min(3, queued + dir)); return; }
+    busy = true;
+    const w = media.offsetWidth || 300, next = wrap(idx + dir);
+    load(next);
+    await anim(fromX, fromX ? 1 - Math.min(Math.abs(fromX) / 500, 0.4) : 1, -dir * w * 0.6, 0, 170, 'cubic-bezier(.4,0,1,1)');
+    idx = next; label();
+    const slow = setTimeout(() => { img.removeAttribute('src'); state('loading'); }, 80); // frame shimmers only if it really waits
+    await place(idx); clearTimeout(slow);
+    await anim(dir * w * 0.6, 0, 0, 1, 240, 'cubic-bezier(.2,.8,.2,1)');
+    clear(); busy = false; ahead(idx);
+    if (queued) { const q = Math.sign(queued); queued -= q; step(q); }
+  };
+
+  items.forEach((b, i) => b.addEventListener('click', () => open(i)));
+  box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
   box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
-  box.addEventListener('close', () => items[idx].focus({ preventScroll: true, focusVisible: false } as FocusOptions));
-  // Swipe on the image: it follows the finger, flies off, and the next work slides in from the other side
-  let sx: number | null = null, sy = 0, dx = 0, busy = false, horiz: boolean | null = null;
-  const setDrag = (x: number, anim: boolean) => {
-    img.style.transition = anim ? 'transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s' : 'none';
-    img.style.transform = x ? `translateX(${x}px) rotate(${x / 30}deg)` : '';
-    img.style.opacity = String(1 - Math.min(Math.abs(x) / 400, 0.5));
-  };
-  img.addEventListener('touchstart', (e) => { if (busy) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; horiz = null; }, { passive: true });
-  img.addEventListener('touchmove', (e) => {
+  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  box.addEventListener('close', () => { queued = 0; items[idx].focus({ preventScroll: true, focusVisible: false } as FocusOptions); });
+
+  // Swipe on the frame: the picture follows the finger; past 60 px it continues out and the next work slides in
+  let sx: number | null = null, sy = 0, dx = 0, horiz: boolean | null = null;
+  media.addEventListener('touchstart', (e) => { if (busy) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; horiz = null; }, { passive: true });
+  media.addEventListener('touchmove', (e) => {
     if (sx === null) return;
     const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
-    if (horiz === null && Math.abs(mx) + Math.abs(my) > 8) horiz = Math.abs(mx) > Math.abs(my);
+    if (horiz === null && Math.abs(mx) + Math.abs(my) > 8) { horiz = Math.abs(mx) > Math.abs(my); if (horiz) load(idx + (mx < 0 ? 1 : -1)); }
     if (!horiz) return;
-    dx = mx; setDrag(dx, false);
+    dx = mx; img.style.transform = off(dx); img.style.opacity = String(1 - Math.min(Math.abs(dx) / 500, 0.4));
   }, { passive: true });
-  img.addEventListener('touchend', () => {
+  const end = () => {
     if (sx === null) return; sx = null;
     if (!horiz) return;
-    if (Math.abs(dx) < 60) { setDrag(0, true); return; }
-    const dir = dx < 0 ? 1 : -1; busy = true;
-    setDrag(-dir * innerWidth, true);
-    setTimeout(() => {
-      show(idx + dir);
-      setDrag(dir * innerWidth * 0.6, false);
-      requestAnimationFrame(() => requestAnimationFrame(() => { setDrag(0, true); setTimeout(() => { busy = false; }, 280); }));
-    }, 220);
-  });
-  box.addEventListener('close', () => { img.style.transform = ''; img.style.opacity = ''; busy = false; });
+    const x = dx; img.style.transform = ''; img.style.opacity = '';
+    if (Math.abs(x) < 60) { anim(x, 1 - Math.min(Math.abs(x) / 500, 0.4), 0, 1, 200, 'cubic-bezier(.2,.8,.2,1)').then(clear); return; }
+    step(x < 0 ? 1 : -1, x);
+  };
+  media.addEventListener('touchend', end); media.addEventListener('touchcancel', end);
 }
 
 // FAQ: smooth open/close
@@ -363,37 +408,6 @@ if (gift) {
   } else cleanup();
 }
 
-
-// Liquid text: phrases morph one into the next, then rest (as the 21st "Liquid Text" component)
-document.querySelectorAll<HTMLElement>('[data-morph]').forEach((root) => {
-  if (reduce) return;
-  const texts = root.dataset.morph!.split('|');
-  const [a, b] = root.children as unknown as HTMLElement[];
-  const MORPH = 1.6, REST = 2.8;
-  let i = 0, morph = 0, cooldown = REST, last = performance.now(), running = false;
-  const paint = (f: number) => {
-    b.style.filter = `blur(${Math.min(8 / f - 8, 100)}px)`; b.style.opacity = `${Math.pow(f, .4) * 100}%`;
-    const g = 1 - f;
-    a.style.filter = `blur(${Math.min(8 / g - 8, 100)}px)`; a.style.opacity = `${Math.pow(g, .4) * 100}%`;
-    a.textContent = texts[i % texts.length]; b.textContent = texts[(i + 1) % texts.length];
-  };
-  const frame = (now: number) => {
-    const dt = Math.min(.1, (now - last) / 1000); last = now;
-    cooldown -= dt;
-    if (cooldown <= 0) {
-      morph -= cooldown; cooldown = 0;
-      let f = morph / MORPH;
-      if (f >= 1) { f = 1; cooldown = REST; }
-      paint(f);
-      if (f === 1) { i++; morph = 0; a.textContent = texts[i % texts.length]; a.style.filter = 'none'; a.style.opacity = '100%'; b.style.opacity = '0%'; }
-    }
-    if (running) requestAnimationFrame(frame);
-  };
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
-    else if (!e.isIntersecting) running = false;
-  }).observe(root);
-});
 
 // Letters / words blur in from above once they scroll into view (as in the 21st "Portfolio Hero")
 if (!reduce) {
