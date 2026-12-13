@@ -987,3 +987,5 @@ img, svg { display: block; }
 @media (max-width: 767px) { [data-works="card"] .lightbox { width: min(84vw, 380px, calc((88dvh - 150px) * 3 / 4)); } }
 @media (max-width: 379px) { [data-works="card"] .lightbox { width: min(calc(100vw - 24px), 340px); } [data-works="card"] .lightbox-media { aspect-ratio: auto; height: min(calc(88dvh - 190px), calc((100vw - 24px) * 4 / 3)); } }
 @media (max-width: 339px) { [data-works="card"] .lightbox-media { height: min(calc(88dvh - 240px), calc((100vw - 24px) * 4 / 3)); } }
+/* Hero capsule with logos (works.capsuleLogos): the logos slide like the works, a thin dark ring separates them */
+.capsule-logos img { box-shadow: 0 0 0 .025em rgba(0, 0, 0, .55); }
