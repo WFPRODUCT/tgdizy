@@ -22,7 +22,7 @@ const tagline = about.tagline.split(' ');
         <span class="sr-only"> </span>
         <span class="namehero-line">{letters(last, first.length).map((l) => <span class="bl" style={`--d:${l.d}s;--b:${l.b}em`}>{l.ch}</span>)}<span class="bl namehero-dot" aria-hidden="true" style={`--d:${(first.length + last.length) * 0.08}s;--b:0.035em`}></span></span>
       </h2>
-      <span class="namehero-photo"><img src="/about/mark.webp" width="320" height="320" alt={about.name} loading="lazy" decoding="async" /></span>
+      <span class="namehero-photo"><img src="/about/mark.webp" width="320" height="320" alt="Влад Филипов — дизайнер аватарок для Telegram-каналов" loading="lazy" decoding="async" /></span>
     </div>
     <p class="namehero-tag" data-blur-text>{tagline.map((w, i) => <span class="bl" style={`--d:${0.9 + i * 0.1}s`}>{w}&nbsp;</span>)}</p>
     <div class="namehero-story reveal">{about.story.map((t) => <p>{t}</p>)}</div>

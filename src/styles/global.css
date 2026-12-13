@@ -890,7 +890,7 @@ img, svg { display: block; }
 .blog-list .post-card:first-child .post-title { font-size: 30px; line-height: 36px; }
 @media (max-width: 767px) {
   .blog-list .post-card:first-child { flex-direction: column; }
-  .blog-list .post-card:first-child .post-cover { min-height: 168px; }
+  .blog-list .post-card:first-child .post-cover { flex: none; height: 168px; min-height: 0; }
   .blog-list .post-card:first-child .post-body { padding: 20px; }
   .blog-list .post-card:first-child .post-title { font-size: 20px; line-height: 26px; }
 }
@@ -900,3 +900,5 @@ img, svg { display: block; }
   .prose table { table-layout: fixed; }
   .prose th, .prose td { padding: 9px 4px; font-size: 11px; line-height: 15px; overflow-wrap: anywhere; hyphens: auto; }
 }
+.page-hero h1, .prose h2, .post-title { overflow-wrap: break-word; }
+@media (max-width: 374px) { .page-hero h1 { font-size: 29px; line-height: 35px; letter-spacing: -.4px; } .prose h2 { font-size: 24px; line-height: 30px; } }

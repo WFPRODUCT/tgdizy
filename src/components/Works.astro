@@ -21,6 +21,9 @@ const emoji: [string, number, number, number, number, boolean, number][] = [
   ['smiling-face-with-sunglasses_1f60e', 91, 58, 150, -16, true, 2.6],
 ];
 const tile = ([f, x, y, size, rot, front, d]: (typeof emoji)[number]) => ({ f, cls: front ? 'emo emo-front' : 'emo emo-back', style: `left:${x}%;top:${y}%;--s:${size}px;--r:${rot}deg;animation-delay:-${d}s` });
+// Alt texts vary the wording so each picture describes itself without repeating one phrase 35 times
+const altTpl = [(n: string) => `Аватарка для ТГ-канала ${n}`, (n: string) => `Дизайн аватарки Telegram-канала ${n}`, (n: string) => `ТГ-ава для канала ${n}`, (n: string) => `Аватарка для Telegram-канала ${n}`, (n: string) => `Дизайн ТГ-авы ${n}`];
+const altFor = (n: string, i: number) => altTpl[i % altTpl.length](n);
 ---
 <section class="section works" id="works" aria-labelledby="works-title">
   <div class="container head reveal">
@@ -35,7 +38,7 @@ const tile = ([f, x, y, size, rot, front, d]: (typeof emoji)[number]) => ({ f, c
       {works.items.map((w, i) => (
         <li class="work reveal" style={`transition-delay:${(i % 6) * 0.05}s`}>
           <button type="button" class="ava" data-tilt data-src={`/works/${w.file}-lg.webp`} data-name={w.name} aria-label={`Открыть работу ${w.name}`}>
-            <img src={`/works/${w.file}.webp`} srcset={`/works/${w.file}-md.webp 240w, /works/${w.file}.webp 400w`} sizes="(max-width: 767px) 31vw, (max-width: 1024px) 23vw, 200px" width="400" height="400" alt={`Аватарка для Telegram-канала ${w.name}`} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={`/works/${w.file}.webp`} srcset={`/works/${w.file}-md.webp 240w, /works/${w.file}.webp 400w`} sizes="(max-width: 767px) 31vw, (max-width: 1024px) 23vw, 200px" width="400" height="400" alt={altFor(w.name, i)} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
           </button>
           <span class="work-name">{w.name}</span>
         </li>
@@ -75,7 +78,7 @@ const tile = ([f, x, y, size, rot, front, d]: (typeof emoji)[number]) => ({ f, c
             <ul data-feed>
               {works.chats.map((c) => (
                 <li class={`chat${c.muted ? ' muted' : ''}`}>
-                  <img src={`/works/${c.file}-sm.webp`} width="54" height="54" alt="" loading="lazy" decoding="async" />
+                  <img src={`/works/${c.file}-sm.webp`} width="54" height="54" alt={`ТГ-аватарка канала ${c.name} в списке чатов`} loading="lazy" decoding="async" />
                   <b>{c.kind === 'c' ? <Megaphone size={15} /> : c.kind === 'g' ? <Users size={15} /> : <Bot size={15} />}<span>{c.name}</span></b>
                   <time>{c.time}</time>
                   <p>{c.from && <span class="from">{c.from}: </span>}{c.msg}</p>

@@ -25,7 +25,7 @@ const end = word(tail, 'w grad');
         {head.map((x) => <><span class={x.cls} style={`animation-delay:${x.d}s`}>{x.w}</span>{' '}</>)}
         <span class="capsule" aria-hidden="true" style={`animation-delay:${capsuleDelay}s`} data-capsule={JSON.stringify(pool)}>
           <span class="capsule-track">
-            {[...pool.slice(0, 8), ...pool.slice(0, 8)].map((f) => <img src={`/works/${f}-sm.webp`} width="96" height="96" alt="" decoding="async" />)}
+            {[...pool.slice(0, 8), ...pool.slice(0, 8)].map((f, k) => <img src={`/works/${f}-sm.webp`} width="96" height="96" alt={k < 8 ? 'Пример аватарки для ТГ-канала' : ''} decoding="async" />)}
           </span>
         </span>{' '}
         {mid.map((x) => <><span class={x.cls} style={`animation-delay:${x.d}s`}>{x.w}</span>{' '}</>)}
