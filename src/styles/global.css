@@ -914,7 +914,6 @@ img, svg { display: block; }
 [data-works="square"] .work { width: calc((100% - 3 * 24px) / 4); }
 [data-works="square"] .post-works img { border-radius: 16px; }
 [data-works="square"] .post-cover img { border-radius: 18px; }
-[data-works="square"] .ava-stack img { border-radius: 10px; }
 [data-works="square"] .capsule img { border-radius: .14em; }
 @media (max-width: 1023px) { [data-works="square"] .work { width: calc((100% - 24px) / 2); } }
 @media (max-width: 767px) { [data-works="square"] .work { width: calc((100% - 14px) / 2); } [data-works="square"] .ava { border-radius: 14px; } }
