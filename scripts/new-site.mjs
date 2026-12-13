@@ -13,8 +13,9 @@ const dest = path.resolve(target);
 if (fs.existsSync(dest) && fs.readdirSync(dest).length) { console.error(`Folder is not empty: ${dest}`); process.exit(1); }
 
 // everything except build output, dependencies, git history and local-only folders
-const skip = new Set(['.git', 'node_modules', 'dist', '.astro', 'promo', '.claude']);
-fs.cpSync(root, dest, { recursive: true, filter: (src) => !skip.has(path.basename(src)) || path.dirname(src) !== root });
+const skip = new Set(['.git', 'node_modules', 'dist', '.astro', 'promo', '.claude', 'sites']);
+fs.mkdirSync(dest, { recursive: true });
+for (const f of fs.readdirSync(root)) if (!skip.has(f) && path.join(root, f) !== dest) fs.cpSync(path.join(root, f), path.join(dest, f), { recursive: true });
 
 const oldDomain = 'tgdizy.ru', oldName = 'tgdizy';
 const swap = (file, pairs) => {

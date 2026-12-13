@@ -5,9 +5,10 @@ import X from '@lucide/astro/icons/x';
 import Eyebrow from './Eyebrow.astro';
 import SocialIcon from './SocialIcon.astro';
 import TelegramShowcase from './showcase/Telegram.astro';
+import VkShowcase from './showcase/Vk.astro';
 import { brand, works, copy } from '../site';
 // device mock on the promo card, chosen per site in works.showcase
-const Showcase = ({ telegram: TelegramShowcase } as Record<string, typeof TelegramShowcase>)[works.showcase];
+const Showcase = ({ telegram: TelegramShowcase, vk: VkShowcase } as Record<string, typeof TelegramShowcase>)[works.showcase];
 // Emoji in glass tiles on the blue card: [file, left %, top %, size px, rotation, front?, float delay]
 const emoji: [string, number, number, number, number, boolean, number][] = [
   ['fire_1f525', 33, 56, 280, -12, false, 0],

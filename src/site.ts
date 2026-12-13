@@ -100,6 +100,8 @@ export const works = {
   accent: 'Telegram', // part of the title shown in the blue gradient, on its own line
   // the device mock on the blue promo card: 'telegram' = phone with a chat list (src/components/showcase)
   showcase: 'telegram',
+  // portfolio tile shape: 'circle' for avatars, 'square' for layouts and covers
+  shape: 'circle',
   text: 'Нажмите на любую работу и представьте на её месте свой канал. Сделаем так же ярко под вашу тему.',
   items: [
     { file: 'euro-trails', name: 'Euro Trails' },

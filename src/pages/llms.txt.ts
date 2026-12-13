@@ -1,6 +1,6 @@
 // llms.txt: a short plain-text summary of the site for AI assistants and AI search
 // (format from llmstxt.org). Built from the same data as the pages, so new articles appear here automatically.
-import { site, brand, faq, copy } from '../site';
+import { site, brand, faq, copy, blogPage } from '../site';
 import { posts } from '../blog';
 
 const body = `# ${brand.name}
@@ -14,7 +14,7 @@ ${copy.llmsFacts.map((f) => `- ${f}`).join('\n')}
 ## Страницы
 
 - [Главная: примеры работ, что входит, отзывы, вопросы](${site.url}/)
-- [Блог о Telegram-каналах](${site.url}/blog/)
+- [${blogPage.h1}](${site.url}/blog/)
 
 ## Статьи
 

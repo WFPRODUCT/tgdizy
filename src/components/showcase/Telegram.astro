@@ -9,6 +9,7 @@ import Users from '@lucide/astro/icons/users';
 import Bot from '@lucide/astro/icons/bot';
 import Pin from '@lucide/astro/icons/pin';
 import { works } from '../../site';
+const chats = 'chats' in works ? (works as any).chats as any[] : [];
 ---
 <div class="phone">
   <div class="phone-in">
@@ -26,7 +27,7 @@ import { works } from '../../site';
     </div>
     <div class="chat-window">
       <ul data-feed>
-        {works.chats.map((c) => (
+        {chats.map((c) => (
           <li class={`chat${c.muted ? ' muted' : ''}`}>
             <img src={`/works/${c.file}-sm.webp`} width="54" height="54" alt={`ТГ-аватарка канала ${c.name} в списке чатов`} loading="lazy" decoding="async" />
             <b>{c.kind === 'c' ? <Megaphone size={15} /> : c.kind === 'g' ? <Users size={15} /> : <Bot size={15} />}<span>{c.name}</span></b>

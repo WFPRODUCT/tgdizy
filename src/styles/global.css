@@ -907,3 +907,15 @@ img, svg { display: block; }
 }
 .page-hero h1, .prose h2, .post-title { overflow-wrap: break-word; }
 @media (max-width: 374px) { .page-hero h1 { font-size: 29px; line-height: 35px; letter-spacing: -.4px; } .prose h2 { font-size: 24px; line-height: 30px; } }
+
+/* Square portfolio tiles (works.shape = 'square' in site.ts): for layouts and covers, which a circle would crop */
+[data-works="square"] .ava { border-radius: 18px; }
+[data-works="square"] .ava::after { border-radius: 30%; }
+[data-works="square"] .work { width: calc((100% - 4 * 24px) / 5); }
+[data-works="square"] .post-works img { border-radius: 16px; }
+[data-works="square"] .post-cover img { border-radius: 18px; }
+[data-works="square"] .ava-stack img { border-radius: 10px; }
+[data-works="square"] .capsule img { border-radius: .14em; }
+@media (max-width: 1023px) { [data-works="square"] .work { width: calc((100% - 3 * 24px) / 4); } }
+@media (max-width: 767px) { [data-works="square"] .work { width: calc((100% - 2 * 14px) / 3); } [data-works="square"] .ava { border-radius: 12px; } }
+@media (max-width: 360px) { [data-works="square"] .work { width: calc((100% - 2 * 10px) / 3); } }
