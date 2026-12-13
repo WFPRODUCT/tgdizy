@@ -24,7 +24,7 @@ const ratios = [['1', '4 / 5', '5 / 4', '4 / 5', '1'], ['4 / 5', '1', '4 / 5', '
         <div class="feed-col" style={`--dur:${c ? 58 : 50}s`}>
           {[0, 1].map((copy) => (
             <div class="feed-set" aria-hidden={copy ? 'true' : undefined}>
-              {col.map((w, i) => <img src={`/works/${w.file}-md.webp`} srcset={`/works/${w.file}-md.webp 240w, /works/${w.file}.webp 400w`} sizes="160px" width="240" height="240" alt="" style={`aspect-ratio:${ratios[c][i % 5]}`} loading="eager" fetchpriority="low" decoding="async" />)}
+              {col.map((w, i) => <img src={`/works/${w.file}-md.webp`} srcset={`/works/${w.file}-md.webp 240w, /works/${w.file}.webp 400w`} sizes="160px" width="240" height="240" alt="" style={`aspect-ratio:${ratios[c][i % 5]}`} loading="lazy" fetchpriority="low" decoding="async" />)}
             </div>
           ))}
         </div>
