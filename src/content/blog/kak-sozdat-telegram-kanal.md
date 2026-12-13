@@ -108,7 +108,7 @@ faq:
 
 Технические требования к картинке разобрали в статье про [размер аватарки для Telegram](/blog/razmer-avatarki-telegram/).
 
-<div class="post-cta"><p>Хотите аватарку, которая выделит канал с первого дня?</p><a href="https://t.me/wf_product" target="_blank" rel="noopener">Заказать аватарку</a></div>
+<div class="post-cta"><p>Хотите аватарку, которая выделит канал с первого дня?</p><a href="https://t.me/wf_product" target="_blank" rel="noopener"><span class="t-long-xs">Заказать аватарку</span><span class="t-short-xs">Заказать</span></a></div>
 
 ### Описание
 

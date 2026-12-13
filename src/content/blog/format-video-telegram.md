@@ -84,7 +84,7 @@ Telegram умеет воспроизводить прямо в чате виде
 <figure><img src="/works/viphoon-md.webp" width="240" height="240" alt="Аватарка Telegram-канала ViPhooN" loading="lazy" decoding="async"><figcaption>ViPhooN</figcaption></figure>
 </div>
 
-<div class="post-cta"><p>Хотите анимированную аватарку для канала? Сделаем живую и лёгкую</p><a href="https://t.me/wf_product" target="_blank" rel="noopener">Обсудить идею</a></div>
+<div class="post-cta"><p>Хотите анимированную аватарку для канала? Сделаем живую и лёгкую</p><a href="https://t.me/wf_product" target="_blank" rel="noopener"><span class="t-long-xs">Обсудить идею</span><span class="t-short-xs">Обсудить</span></a></div>
 
 ## Чек-лист
 

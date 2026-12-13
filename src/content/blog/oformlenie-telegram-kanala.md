@@ -50,7 +50,7 @@ faq:
 
 Технические детали (размер, формат, анимация) собраны в отдельной статье про [размер аватарки для Telegram](/blog/razmer-avatarki-telegram/).
 
-<div class="post-cta"><p>Нарисуем аватарку под ваш канал за 1–3 дня</p><a href="https://t.me/wf_product" target="_blank" rel="noopener">Заказать аватарку</a></div>
+<div class="post-cta"><p>Нарисуем аватарку под ваш канал за 1–3 дня</p><a href="https://t.me/wf_product" target="_blank" rel="noopener"><span class="t-long-xs">Заказать аватарку</span><span class="t-short-xs">Заказать</span></a></div>
 
 ## Название и ссылка
 

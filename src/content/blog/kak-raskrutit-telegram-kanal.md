@@ -104,7 +104,7 @@ Telegram ищет каналы по названию и описанию. Доб
 <figure><img src="/works/prognozir-md.webp" width="240" height="240" alt="Аватарка Telegram-канала Прогнозир" loading="lazy" decoding="async"><figcaption>Прогнозир</figcaption></figure>
 </div>
 
-<div class="post-cta"><p>Перед рекламой обновите аватарку, чтобы на канал чаще нажимали</p><a href="https://t.me/wf_product" target="_blank" rel="noopener">Заказать аватарку</a></div>
+<div class="post-cta"><p>Перед рекламой обновите аватарку, чтобы на канал чаще нажимали</p><a href="https://t.me/wf_product" target="_blank" rel="noopener"><span class="t-long-xs">Заказать аватарку</span><span class="t-short-xs">Заказать</span></a></div>
 
 ## Ошибки, которые сливают бюджет
 

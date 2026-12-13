@@ -98,7 +98,7 @@ Telegram показывает картинку на всю ширину пост
 <figure><img src="/works/perfecer-md.webp" width="240" height="240" alt="Аватарка Telegram-канала Perfecer" loading="lazy" decoding="async"><figcaption>Perfecer</figcaption></figure>
 </div>
 
-<div class="post-cta"><p>Сделаем аватарку в правильном размере, которая читается даже в маленьком кружке</p><a href="https://t.me/wf_product" target="_blank" rel="noopener">Заказать аватарку</a></div>
+<div class="post-cta"><p>Сделаем аватарку в правильном размере, которая читается даже в маленьком кружке</p><a href="https://t.me/wf_product" target="_blank" rel="noopener"><span class="t-long-xs">Заказать аватарку</span><span class="t-short-xs">Заказать</span></a></div>
 
 ## Превью ссылки
 

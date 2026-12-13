@@ -94,7 +94,7 @@ faq:
 <figure><img src="/works/vakansii-md.webp" width="240" height="240" alt="Аватарка для Telegram-канала Хватай вакансию" loading="lazy" decoding="async"><figcaption>Хватай вакансию</figcaption></figure>
 </div>
 
-<div class="post-cta"><p>Придумали название? Сделаем аватарку, которая его усилит</p><a href="https://t.me/wf_product" target="_blank" rel="noopener">Обсудить идею</a></div>
+<div class="post-cta"><p>Придумали название? Сделаем аватарку, которая его усилит</p><a href="https://t.me/wf_product" target="_blank" rel="noopener"><span class="t-long-xs">Обсудить идею</span><span class="t-short-xs">Обсудить</span></a></div>
 
 ## На русском или на английском
 
