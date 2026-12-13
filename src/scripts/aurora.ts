@@ -39,7 +39,10 @@ export function aurora(canvas: HTMLCanvasElement) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const target = [-2, -2], cur = [-2, -2];
   let raf = 0, visible = false;
-  const scale = Math.min(devicePixelRatio, 1.5) * 0.5; // soft gradient: half resolution is enough
+  // soft gradient: half resolution is enough; phones get a third and 30 fps, which looks the same and costs ~3x less
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const scale = coarse ? 0.35 : Math.min(devicePixelRatio, 1.5) * 0.5;
+  let lastDraw = 0;
   const resize = () => {
     const r = canvas.getBoundingClientRect();
     canvas.width = Math.max(1, Math.round(r.width * scale)); canvas.height = Math.max(1, Math.round(r.height * scale));
@@ -52,10 +55,10 @@ export function aurora(canvas: HTMLCanvasElement) {
     gl.uniform1f(uTime, t * 0.001); gl.uniform1f(uNarrow, innerWidth <= 1024 ? 1 : 0); gl.uniform1f(uBlue, isBlue);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  const loop = (t: number) => { draw(t); raf = requestAnimationFrame(loop); };
+  const loop = (t: number) => { if (!coarse || t - lastDraw > 32) { draw(t); lastDraw = t; } raf = requestAnimationFrame(loop); };
   new ResizeObserver(resize).observe(canvas);
   if (!still) {
-    addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); target[0] = (e.clientX - r.left) / r.width; target[1] = 1 - (e.clientY - r.top) / r.height; }, { passive: true });
+    if (!coarse) addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); target[0] = (e.clientX - r.left) / r.width; target[1] = 1 - (e.clientY - r.top) / r.height; }, { passive: true });
     new IntersectionObserver(([en]) => {
       visible = en.isIntersecting; cancelAnimationFrame(raf);
       if (visible) raf = requestAnimationFrame(loop);

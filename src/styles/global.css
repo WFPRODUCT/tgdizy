@@ -64,6 +64,13 @@ img, svg { display: block; }
 .reveal { opacity: 0; filter: blur(8px); transform: translateY(24px); transition: opacity .9s var(--ease), filter .9s var(--ease), transform .9s var(--ease); }
 .reveal.in { opacity: 1; filter: none; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; filter: none; transform: none; transition: none; } }
+/* phones: blocks appear with fade + slide only. Animating blur on dozens of elements at once is what made scrolling stutter */
+@media (max-width: 767px) {
+  .reveal { filter: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .card-in { filter: none; transition: opacity .5s, transform .5s var(--ease); }
+  [data-blur-text].armed .bl { filter: blur(var(--b, 0)); }
+  [data-blur-text].armed.in .bl { transition: opacity .5s ease-out var(--d), transform .5s ease-out var(--d); }
+}
 /* inside the blue card the phone and the copy arrive a beat after the card itself */
 .preview .phone, .preview .preview-text { transition: transform 1s var(--ease) .25s, opacity 1s var(--ease) .25s; }
 .preview:not(.in) .phone { transform: translateY(80px); opacity: 0; }

@@ -61,8 +61,8 @@ if (errCode) addEventListener('pointermove', (e) => {
 const topbar = document.querySelector<HTMLElement>('[data-topbar]');
 if (topbar) {
   const space = document.querySelector<HTMLElement>('.nav-space')!;
-  const pin = () => topbar.classList.toggle('is-fixed', space.getBoundingClientRect().bottom < 0);
-  addEventListener('scroll', pin, { passive: true }); pin();
+  // no work on every scroll event: an observer tells when the hero's bar space has left the screen
+  new IntersectionObserver(([e]) => topbar.classList.toggle('is-fixed', !e.isIntersecting && e.boundingClientRect.bottom < 0)).observe(space);
   const links = [...topbar.querySelectorAll<HTMLAnchorElement>('.menu a')];
   const spy = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
@@ -88,6 +88,14 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { rootMargin: '0px 0px -10% 0px' });
 document.querySelectorAll('.reveal, [data-fan]').forEach((el) => io.observe(el));
+
+// Portfolio and phone-mock pictures start loading ~1.5 screens before the section, so fast scrolling never meets empty circles
+const worksSec = document.getElementById('works');
+if (worksSec) new IntersectionObserver(([e], ob) => {
+  if (!e.isIntersecting) return;
+  worksSec.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((im) => { im.loading = 'eager'; });
+  ob.disconnect();
+}, { rootMargin: '1500px 0px' }).observe(worksSec);
 
 // Capsule labels type in letter by letter, as in the original
 const typer = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -390,7 +398,9 @@ if (gift) {
     if (active >= LONG || (wantAfterMin && active >= MIN)) open();
   }, 1000);
   const pastWorks = () => !!works && works.getBoundingClientRect().bottom < innerHeight * 0.5;
-  const onScroll = () => {
+  let scrollQueued = false;
+  const onScroll = () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; checkScroll(); }); } };
+  const checkScroll = () => {
     if (pastWorks()) { wantAfterMin = true; if (active >= MIN) open(); }
     const now = performance.now(), v = (lastY - scrollY) / Math.max(1, now - lastT); // px per ms, upward
     if (v > 2.5 && scrollY > innerHeight && active >= 20000 && matchMedia('(pointer: coarse)').matches) open();
