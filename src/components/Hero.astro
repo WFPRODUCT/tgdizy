@@ -2,10 +2,10 @@
 import Logo from './Logo.astro';
 import SocialIcon from './SocialIcon.astro';
 import Header from './Header.astro';
-import { brand, site, works } from '../site';
+import { brand, site, works, copy } from '../site';
 const [before, after, tail] = site.h1Parts;
 // Works with strong language are not shown in the hero capsule.
-const pool = works.items.map((w) => w.file).filter((f) => f !== 'ssratte');
+const pool = works.items.filter((w) => !('hideInHero' in w && w.hideInHero)).map((w) => w.file);
 let n = 0;
 const word = (w: string, cls = 'w') => ({ w, cls, d: n++ * 0.1 });
 const head = before.split(' ').map((w) => word(w));
@@ -25,7 +25,7 @@ const end = word(tail, 'w grad');
         {head.map((x) => <><span class={x.cls} style={`animation-delay:${x.d}s`}>{x.w}</span>{' '}</>)}
         <span class="capsule" aria-hidden="true" style={`animation-delay:${capsuleDelay}s`} data-capsule={JSON.stringify(pool)}>
           <span class="capsule-track">
-            {[...pool.slice(0, 8), ...pool.slice(0, 8)].map((f, k) => <img src={`/works/${f}-sm.webp`} width="96" height="96" alt={k < 8 ? 'Пример аватарки для ТГ-канала' : ''} decoding="async" />)}
+            {[...pool.slice(0, 8), ...pool.slice(0, 8)].map((f, k) => <img src={`/works/${f}-sm.webp`} width="96" height="96" alt={k < 8 ? copy.heroAlt : ''} decoding="async" />)}
           </span>
         </span>{' '}
         {mid.map((x) => <><span class={x.cls} style={`animation-delay:${x.d}s`}>{x.w}</span>{' '}</>)}
@@ -41,12 +41,12 @@ const end = word(tail, 'w grad');
       </script>
       <p class="hero-intro">{site.intro}</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />Заказать аватарку<i class="glow"></i></a>
+        <a class="btn btn-light" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />{copy.cta}<i class="glow"></i></a>
         <a class="btn btn-ghost" href="/#works" data-glow>Смотреть работы<i class="glow"></i></a>
       </div>
-      <a class="hero-proof" href="#works" aria-label="Более 632 аватарок сделано — смотреть работы">
+      <a class="hero-proof" href="#works" aria-label={copy.proof.aria}>
         <span class="proof-stars" aria-hidden="true"></span>
-        <span class="notch-text" aria-hidden="true"><b><span data-count="632">632</span>+</b> аватарки сделано</span>
+        <span class="notch-text" aria-hidden="true"><b><span data-count={copy.proof.count}>{copy.proof.count}</span>+</b> {copy.proof.label}</span>
       </a>
     </div>
   </div>

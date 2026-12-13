@@ -1,5 +1,6 @@
-// Content and settings of this site. Other service sites reuse the same
-// components and change only this file.
+// Content and settings of this site: every text, link and picture list that differs
+// between service sites lives here. A new site copies the template and changes only
+// this file, the pictures in public/ and the articles in src/content/blog (see TEMPLATE.md).
 
 // First-order offer shown once to new visitors (src/components/Gift.astro)
 export const gift = { percent: 10, code: 'TGDIZY10' };
@@ -27,6 +28,48 @@ export const site = {
     'Сделаем аватарку, которая выделит канал в ленте и с первого взгляда скажет подписчику, о чём вы.',
 };
 
+// Wording about the service that is repeated across the page, the blog and the markup
+export const copy = {
+  cta: 'Заказать аватарку',
+  ctaSame: 'Хочу такую же',
+  ctaSimilar: 'Заказать похожую аватарку',
+  proof: { count: 632, label: 'аватарки сделано', aria: 'Более 632 аватарок сделано — смотреть работы' },
+  heroAlt: 'Пример аватарки для ТГ-канала',
+  // portfolio alts rotate through these so 35 pictures do not repeat one phrase; {name} is the work name
+  workAlts: ['Аватарка для ТГ-канала {name}', 'Дизайн аватарки Telegram-канала {name}', 'ТГ-ава для канала {name}', 'Аватарка для Telegram-канала {name}', 'Дизайн ТГ-авы {name}'],
+  coverAlt: 'Аватарка ТГ-канала {name}',
+  workKind: 'Аватарка для Telegram',
+  serviceType: 'Дизайн аватарки для Telegram',
+  services: ['Аватарки для Telegram'],
+  tagline: 'Дизайн аватарок для Telegram',
+  giftFor: 'на вашу первую аватарку',
+  notFound: 'Такой страницы нет. Вернитесь на главную, чтобы посмотреть работы и заказать аватарку для Telegram.',
+  // blue promo card under the portfolio: title before / bold word / after
+  promo: { before: 'Ваш канал', strong: 'заметят', after: 'первым в ленте', text: 'Яркий образ и чёткая надпись выделят канал среди десятков чатов подписчика.' },
+  // order blocks inside articles
+  post: {
+    endTitle: 'Нужна аватарка, на которую нажимают?',
+    endText: 'Предложим идею и сделаем за 1–3 дня, от 1500 ₽.',
+    sideTitle: 'Аватарка для вашего канала',
+    sideText: 'От 1500 ₽ · готово за 1–3 дня',
+    barLong: 'Аватарка от', barShort: 'От', barPrice: '1500 ₽', barDaysLong: 'готово ', barDays: 'за 1–3 дня',
+  },
+  // first paragraph of llms.txt (summary for AI assistants)
+  llms: 'Дизайн аватарок для Telegram-каналов, чатов, групп и ботов на заказ. Цена от 1500 ₽, срок 1–3 дня после согласования идеи. Дизайнер Влад Филипов, 7 лет опыта, более 600 сделанных аватарок.',
+  llmsFacts: [
+    'Что делаем: статичные и анимированные аватарки, логотипы для каналов, оформление канала, чата и бота в одном стиле',
+    'Файл отдаём 1200×1200 px, всё важное в центре круга',
+  ],
+};
+
+// Blog list page
+export const blogPage = {
+  title: 'Блог о Telegram-каналах: оформление и продвижение',
+  description: `Как создать, назвать, оформить и раскрутить Telegram-канал. Практичные статьи с примерами аватарок и разбором ошибок от дизайнера ${brand.name}.`,
+  h1: 'Блог о Telegram-каналах',
+  lead: 'Пишем о том, как запустить канал, оформить его и привести первых подписчиков. С примерами из наших работ.',
+};
+
 export const nav = [
   ['Работы', '/#works'],
   ['Что входит', '/#features'],
@@ -38,6 +81,7 @@ export const nav = [
 export const features = {
   eyebrow: 'Что входит',
   title: 'Аватарка, на которую хочется нажать',
+  accent: 'хочется нажать', // part of the title shown in the red gradient
   text: 'Продумываем каждую деталь, чтобы канал узнавали с первого взгляда даже в крошечном кружке.',
   items: [
     { icon: 'eye', color: '#ff2d55', title: 'Видна даже мелкой', text: 'Канал узнают даже в списке чатов.' },
@@ -53,6 +97,9 @@ export const features = {
 export const works = {
   eyebrow: 'Портфолио',
   title: 'Примеры аватарок для Telegram',
+  accent: 'Telegram', // part of the title shown in the blue gradient, on its own line
+  // the device mock on the blue promo card: 'telegram' = phone with a chat list (src/components/showcase)
+  showcase: 'telegram',
   text: 'Нажмите на любую работу и представьте на её месте свой канал. Сделаем так же ярко под вашу тему.',
   items: [
     { file: 'euro-trails', name: 'Euro Trails' },
@@ -88,7 +135,7 @@ export const works = {
     { file: 'rabbit', name: 'Rabbit' },
     { file: 'leonepo', name: 'Leonepo' },
     { file: 'vakansii', name: 'Хватай вакансию' },
-    { file: 'ssratte', name: 'SSRatte' },
+    { file: 'ssratte', name: 'SSRatte', hideInHero: true }, // strong language: not in the hero capsule
     { file: 'rampage', name: 'Rampage Casino' },
   ],
   // Chat-list mock: the first rows are shown, the rest arrive one by one at the top.
@@ -114,6 +161,8 @@ export const works = {
 export const about = {
   eyebrow: 'Обо мне',
   name: 'Vlad Filipov',
+  fullName: 'Влад Филипов', // author of the articles
+  photoAlt: 'Влад Филипов — дизайнер аватарок для Telegram-каналов',
   tagline: 'Привет, я Влад, дизайнер с 7-летним опытом.',
   story: [
     'Никаких шаблонов и генераторов: каждую аватарку рисую с нуля под ваш канал и ваших подписчиков.',

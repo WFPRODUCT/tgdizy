@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { ArrowLeft } from '@lucide/astro';
-import { brand } from '../site';
+import { brand, copy } from '../site';
 ---
-<Base title={`Страница не найдена — ${brand.name}`} description="Такой страницы нет. Вернитесь на главную, чтобы посмотреть работы и заказать аватарку для Telegram." noindex>
+<Base title={`Страница не найдена — ${brand.name}`} description={copy.notFound} noindex>
   <main class="hero-wrap">
     <div class="hero err">
       <canvas class="aurora" data-aurora="hero" aria-hidden="true"></canvas>

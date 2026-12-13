@@ -1,16 +1,15 @@
 // llms.txt: a short plain-text summary of the site for AI assistants and AI search
 // (format from llmstxt.org). Built from the same data as the pages, so new articles appear here automatically.
-import { site, brand, faq } from '../site';
+import { site, brand, faq, copy } from '../site';
 import { posts } from '../blog';
 
 const body = `# ${brand.name}
 
-> Дизайн аватарок для Telegram-каналов, чатов, групп и ботов на заказ. Цена от 1500 ₽, срок 1–3 дня после согласования идеи. Дизайнер Влад Филипов, 7 лет опыта, более 600 сделанных аватарок.
+> ${copy.llms}
 
 - Заказ и вопросы: Telegram ${brand.telegramHandle} (${brand.telegram})
 - ВКонтакте: ${brand.vk}
-- Что делаем: статичные и анимированные аватарки, логотипы для каналов, оформление канала, чата и бота в одном стиле
-- Файл отдаём 1200×1200 px, всё важное в центре круга
+${copy.llmsFacts.map((f) => `- ${f}`).join('\n')}
 
 ## Страницы
 

@@ -2,7 +2,7 @@
 // First-visit offer: -10% on the first order. Shown once by the scenario in main.ts.
 import { X, Copy, Check } from '@lucide/astro';
 import SocialIcon from './SocialIcon.astro';
-import { brand, gift } from '../site';
+import { brand, gift, copy } from '../site';
 ---
 <dialog class="gift" aria-labelledby="gift-title" data-gift>
   <div class="gift-card" data-gift-card tabindex="-1" autofocus>
@@ -12,7 +12,7 @@ import { brand, gift } from '../site';
     </div>
     <button class="round gift-close" type="button" aria-label="Закрыть" data-gift-close><X size={20} /></button>
     <div class="gift-body">
-      <h2 id="gift-title"><span class="tg-grad">−{gift.percent}%</span> на вашу первую аватарку</h2>
+      <h2 id="gift-title"><span class="tg-grad">−{gift.percent}%</span> {copy.giftFor}</h2>
       <p class="gift-text">Отправьте код в Telegram, и скидка ваша.</p>
       <button class="gift-code" type="button" data-gift-copy aria-label={`Скопировать промокод ${gift.code}`}>
         <span class="gift-code-label">Промокод</span>

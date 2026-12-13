@@ -1,6 +1,6 @@
 ---
 import SocialIcon from './SocialIcon.astro';
-import { brand, footer, nav } from '../site';
+import { brand, footer, nav, copy } from '../site';
 const year = new Date(import.meta.env.BUILD_DATE ?? Date.now()).getFullYear();
 ---
 <footer class="footer">
@@ -17,7 +17,7 @@ const year = new Date(import.meta.env.BUILD_DATE ?? Date.now()).getFullYear();
         <div class="grain" aria-hidden="true"></div>
         <h2>{footer.ctaTitle}</h2>
         <p>{footer.ctaText}</p>
-        <a class="btn btn-light" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />Заказать аватарку<i class="glow"></i></a>
+        <a class="btn btn-light" href={brand.telegram} target="_blank" rel="noopener" data-glow><SocialIcon name="tg-badge" class="tg-badge" />{copy.cta}<i class="glow"></i></a>
       </div>
       <div class="footer-links">
         <div class="link-groups">
@@ -35,13 +35,13 @@ const year = new Date(import.meta.env.BUILD_DATE ?? Date.now()).getFullYear();
           <div>
             <h3>Услуги</h3>
             <ul>
-              <li><span>Аватарки для Telegram</span></li>
+              {copy.services.map((s) => <li><span>{s}</span></li>)}
             </ul>
           </div>
         </div>
         <div class="credits">
           <p>© {year} {brand.name}</p>
-          <p>Дизайн аватарок для Telegram</p>
+          <p>{copy.tagline}</p>
         </div>
       </div>
     </div>

@@ -11,7 +11,7 @@ const icons = { eye: Eye, circle: Circle, palette: Palette, pen: Pen, chats: Cha
 <section class="section features" id="features" aria-labelledby="features-title">
   <div class="container head reveal">
     <div>
-      <h2 id="features-title">Аватарка, на которую <span class="red-grad">хочется нажать</span></h2>
+      <h2 id="features-title">{features.title.replace(features.accent, '').trimEnd()} <span class="red-grad">{features.accent}</span></h2>
     </div>
     <p>{features.text}</p>
   </div>

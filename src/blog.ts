@@ -12,11 +12,6 @@ export const posts = Object.entries(files)
   })
   .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 export type Post = (typeof posts)[number];
-export const blogPage = {
-  title: 'Блог о Telegram-каналах: оформление и продвижение',
-  description: 'Как создать, назвать, оформить и раскрутить Telegram-канал. Практичные статьи с примерами аватарок и разбором ошибок от дизайнера tgdizy.',
-  h1: 'Блог о Telegram-каналах',
-  lead: 'Пишем о том, как запустить канал, оформить его и привести первых подписчиков. С примерами из наших работ.',
-};
+export { blogPage } from './site';
 export const blogUpdated = () => posts.reduce((m, p) => (p.updated > m ? p.updated : m), '0');
 export const ruDate = (d: string) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });

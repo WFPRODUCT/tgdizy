@@ -213,7 +213,7 @@ if (box && items.length) {
   items.forEach((b, i) => { b.addEventListener('pointerenter', () => load(i), { once: true }); b.addEventListener('touchstart', () => load(i), { once: true, passive: true }); });
 
   let idx = 0, busy = false, queued = 0, token = 0;
-  const label = () => { const b = items[idx]; img.alt = `Аватарка для Telegram-канала ${b.dataset.name}`; title.textContent = b.dataset.name!; };
+  const label = () => { const b = items[idx]; img.alt = (box.dataset.alt || '{name}').replace('{name}', b.dataset.name!); title.textContent = b.dataset.name!; };
   const state = (s: 'loading' | 'ready' | 'error') => { media.classList.toggle('is-ready', s === 'ready'); media.classList.toggle('is-error', s === 'error'); };
   const off = (x: number) => `translateX(${x}px)`;
   const anim = (x0: number, o0: number, x1: number, o1: number, ms: number, easing: string) =>
