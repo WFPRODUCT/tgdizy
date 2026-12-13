@@ -683,13 +683,14 @@ img, svg { display: block; }
 .page-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 24px; list-style: none; font: 300 13px/18px var(--mono); color: rgba(255, 255, 255, .7); }
 .page-meta li { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .page-meta svg { flex: none; opacity: .8; }
-.crumbs { margin-bottom: 28px; }
-.crumbs ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; list-style: none; font: 300 13px/18px var(--mono); color: rgba(255, 255, 255, .6); }
-.crumbs li { display: flex; min-width: 0; }
+.crumbs { max-width: 100%; min-width: 0; margin-bottom: 28px; }
+.crumbs ol { display: flex; flex-wrap: nowrap; justify-content: center; gap: 4px 0; list-style: none; font: 300 13px/18px var(--mono); color: rgba(255, 255, 255, .6); }
+.crumbs li { display: flex; flex: none; min-width: 0; }
+.crumbs li:last-child { flex: 0 1 auto; }
 .crumbs li + li::before { content: '/'; padding: 0 10px; opacity: .5; }
 .crumbs a { color: #fff; transition: opacity .2s; }
 .crumbs a:hover { opacity: .7; }
-.crumbs span { max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumbs span { min-width: 0; max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .blog-list { padding-top: 96px; }
 .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -783,6 +784,8 @@ img, svg { display: block; }
   .post-end-title { text-wrap: balance; }
   .post-end .btn-sm { width: 100%; }
 }
+.cb-short { display: none; }
+@media (max-width: 439px) { .cb-long { display: none; } .cb-short { display: inline; } }
 @media (max-width: 359px) { .cta-bar .ava-stack { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cta-bar { transition: none; } }
 .related { padding-top: 120px; }
@@ -796,7 +799,7 @@ img, svg { display: block; }
   .page-hero h1 { font-size: 34px; line-height: 40px; letter-spacing: -.6px; }
   .page-lead { font-size: 13px; line-height: 17px; }
   .crumbs { margin-bottom: 20px; }
-  .crumbs span { max-width: 22ch; }
+  .crumbs span { max-width: none; }
   .blog-list { padding-top: 56px; }
   .post-grid, .post-grid.is-two { grid-template-columns: 1fr; gap: 16px; }
   .post-cover { height: 168px; }
